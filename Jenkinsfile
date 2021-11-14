@@ -6,7 +6,7 @@ pipeline {
             steps {
                 echo 'Building..'
                 echo 'Installing Poetry..'
-                sh 'make bootstrap'
+                sh 'make ci'
             }
         }
         stage('Test') {
