@@ -75,7 +75,7 @@ def client() -> Generator:
 
 
 @pytest.fixture(scope="module")
-@lru_cache
+@lru_cache(maxsize=None)
 def get_settings_override():
     return TestSettings()
 
