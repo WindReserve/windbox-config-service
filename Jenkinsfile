@@ -12,6 +12,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing..'
+                sh 'make ci'
                 sh '/var/lib/jenkins/.local/bin/poetry run ci'
             }
         }
