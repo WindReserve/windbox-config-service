@@ -12,7 +12,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing..'
-                sh 'poetry run ci'
+                sh '/var/lib/jenkins/.local/bin/poetry run ci'
             }
         }
         stage('Deploy') {
