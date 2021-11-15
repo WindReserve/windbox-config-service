@@ -52,7 +52,7 @@ def test():
 def test_ci():
     """Run tests using pytest"""
     import subprocess
-    subprocess.call(["pytest", "tests/", "--junit-xml=./tests/results/"])
+    subprocess.call(["pytest", "tests/", "--junit-xml=./tests/results.xml"])
 
 
 def lint():
