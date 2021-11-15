@@ -12,6 +12,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing..'
+                sh '/var/lib/jenkins/.local/bin/poetry env use python3.8'
                 sh '/var/lib/jenkins/.local/bin/poetry install'
                 sh '/var/lib/jenkins/.local/bin/poetry run ci'
             }
