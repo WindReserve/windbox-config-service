@@ -17,7 +17,19 @@ pipeline {
                 sh '/var/lib/jenkins/.local/bin/poetry run ci'
             }
         }
-        stage('Deploy') {
+        stage('Deploy production') {
+            when {
+                branch 'main'
+            }
+            steps {
+                echo 'Deploying....'
+            }
+        }
+
+        stage('Deploy staging') {
+            when {
+                branch 'develop'
+            }
             steps {
                 echo 'Deploying....'
             }
