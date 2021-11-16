@@ -5,3 +5,5 @@ __pycache__
 
 config.db
 config.test.db
+
+tests/results
