@@ -1,9 +1,10 @@
 from logging.config import fileConfig
 
 from alembic import context
+from app.db.database import Base
 
 from app.dependencies import get_settings
-from app.models import models_windbox
+from app.models import models_windbox, models_wireguard
 
 # from sqlalchemy import engine_from_config
 # from sqlalchemy import pool
@@ -24,7 +25,7 @@ fileConfig(config.config_file_name)
 # target_metadata = None
 
 # TODO: improve by dynamically importing everything in models
-target_metadata = [models_windbox.Base.metadata]
+target_metadata = Base.metadata
 
 
 # other values from the config, defined by the needs of env.py,
