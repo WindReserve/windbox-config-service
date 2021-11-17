@@ -32,10 +32,21 @@ def run():
     uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
 
 
+def get_alembic_config():
+    import os
+    from alembic.config import Config
+
+    alembic_cfg = Config(f"{os.getcwd()}/alembic.ini")
+
+    return alembic_cfg
+
+
 def setup_db():
     """Setup or update the database using alembic"""
-    import os
+    from alembic import command
 
+    alembic_cfg = get_alembic_config()
+    command.upgrade(alembic_cfg, "head")
     from alembic import command
     from alembic.config import Config
 
