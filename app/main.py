@@ -49,6 +49,12 @@ def test():
     subprocess.call(["pytest", "tests/"])
 
 
+def test_ci():
+    """Run tests using pytest"""
+    import subprocess
+    subprocess.call(["pytest", "tests/", "--junit-xml=./tests/results.xml"])
+
+
 def lint():
     """Lint code using flake8"""
     import subprocess
@@ -91,4 +97,4 @@ def ci():
     """Run style guide checks and tests combined for CI"""
     check_isort()
     lint()
-    test()
+    test_ci()
