@@ -22,6 +22,7 @@ requests = "^2.26.0"
 [tool.poetry.scripts]
 start =  "app.main:run"
 setup-db = "app.main:setup_db"
+makemigrations = "app.main:make_db_migrations"
 test = "app.main:test"
 lint = "app.main:lint"
 format = "app.main:format"

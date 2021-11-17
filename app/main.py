@@ -47,11 +47,22 @@ def setup_db():
 
     alembic_cfg = get_alembic_config()
     command.upgrade(alembic_cfg, "head")
-    from alembic import command
-    from alembic.config import Config
 
-    alembic_cfg = Config(f"{os.getcwd()}/alembic.ini")
-    command.upgrade(alembic_cfg, "head")
+
+def make_db_migrations():
+    """Autogenerate db migrations using alembic"""
+    import argparse
+    from alembic import command
+
+    parser = argparse.ArgumentParser(description='Autogenerate db migrations.')
+    parser.add_argument('--message', dest='message', default="!",
+                    help='Add a migration message')
+
+    args = parser.parse_args()
+
+    alembic_cfg = get_alembic_config()
+    # message = "Generating migrations"
+    command.revision(alembic_cfg, autogenerate=True, message=args.message)
 
 
 def test():
