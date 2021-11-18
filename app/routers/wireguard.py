@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Optional
 from fastapi import APIRouter,Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -23,7 +23,7 @@ def get_wireguard_router() -> APIRouter():
         return wireguard_client_configs
 
     @router.get("/{id}", response_model=WireguardClientConfig)
-    async def read_wireguard_config(*, db: Session = Depends(get_db), id: int) -> WireguardClientConfig:
+    async def read_wireguard_config(*, db: Session = Depends(get_db), id: int) -> Optional[WireguardClientConfig]:
         wireguard_client_config = crud_wireguard.wireguard_client_config.get(db, id=id)
         if not wireguard_client_config:
             raise HTTPException(404)
