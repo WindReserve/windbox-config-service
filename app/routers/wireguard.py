@@ -17,16 +17,16 @@ def get_wireguard_router() -> APIRouter():
         dependencies=[Depends(get_db)]
     )
 
+    @router.get("/", response_model=List[WireguardClientConfig])
+    async def read_wireguard_configs(*, db: Session = Depends(get_db)) -> List[WireguardClientConfig]:
+        wireguard_client_configs = crud_wireguard.wireguard.get_multi(db)
+        return wireguard_client_configs
+
     @router.get("/{id}", response_model=WireguardClientConfig)
     async def read_wireguard_config(*, db: Session = Depends(get_db), id: int) -> WireguardClientConfig:
         wireguard_client_config = crud_wireguard.wireguard_client_config.get(db, id=id)
         if not wireguard_client_config:
             raise HTTPException(404)
         return wireguard_client_config
-
-    # @router.get("/", response_model=List[WireguardClientConfig])
-    # async def read_wireguard_configs(*, db: Session = Depends(get_db)) -> List[WireguardClientConfig]:
-    #     wireguard_client_configs = crud_wireguard.wireguard.get_multi(db)
-    #     return wireguard_client_configs
 
     return router
