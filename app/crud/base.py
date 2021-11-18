@@ -29,6 +29,9 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
     def get(self, db: Session, id: Any) -> Optional[ModelType]:
         return db.query(self.model).filter(self.model.id == id).first()
 
+    # TODO: Change to use get_attr(self.id_field_name)
+    # This requires adding of id_field_name to self.model: BaseModel
+
     #
     #  Potentially better implementation of get_multi:
     # https://github.com/acidjunk/fastapi-postgres-boilerplate/blob/558ac100977c7c6c9bb45d709c51f172aba2f988/server/crud/base.py#L39
