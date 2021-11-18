@@ -1,26 +1,30 @@
+from typing import List
 from fastapi import APIRouter
+from fastapi.params import Depends
+from sqlalchemy.orm.session import Session
 
+from app.crud import crud_wireguard
+from app.dependencies import get_db
+from app.models.models_wireguard import WireguardClientConfig
 from app.utils.feature_flags import feature_flag
 
 
 @feature_flag('api_endpoint_wireguard')
 def get_wireguard_router() -> APIRouter():
-    router = APIRouter()
+    router = APIRouter(
+        prefix="/wireguard-client",
+        tags=["wireguard"],
+        dependencies=[Depends(get_db)]
+    )
 
-    @router.get("/wireguard/", tags=["wireguard"])
-    async def read_wireguard_config():
-        return[{"ifname": "eth0"}, {"ip_addr": "192.168.178.2"}]
+    @router.get("/{id}", response_model=WireguardClientConfig)
+    async def read_wireguard_config(*, db: Session = Depends(get_db), id: int):
+        wireguard_client_config = crud_wireguard.wireguard_client_config.get(db, id=id)
+        return wireguard_client_config
 
-    @router.get("/users/", tags=["users"])
-    async def read_users():
-        return [{"username": "Rick"}, {"username": "Morty"}]
-
-    @router.get("/users/me", tags=["users"])
-    async def read_user_me():
-        return {"username": "fakecurrentuser"}
-
-    @router.get("/users/{username}", tags=["users"])
-    async def read_user(username: str):
-        return {"username": username}
+    @router.get("/", response_model=List[WireguardClientConfig])
+    async def read_wireguard_configs(*, db: Session = Depends(get_db)) -> List[WireguardClientConfig]:
+        wireguard_client_configs = crud_wireguard.wireguard.get_multi(db)
+        return wireguard_client_configs
 
     return router
