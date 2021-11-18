@@ -23,7 +23,7 @@ def get_wireguard_router() -> APIRouter():
 
     @router.get("/", response_model=List[WireguardClientConfig])
     async def read_wireguard_configs(*, db: Session = Depends(get_db)) -> List[WireguardClientConfig]:
-        wireguard_client_configs = crud_wireguard.wireguard.get_multi(db)
+        wireguard_client_configs = crud_wireguard.wireguard_client_config.get_multi(db)
         return wireguard_client_configs
 
     @router.get("/{id}", response_model=WireguardClientConfig)
