@@ -1,13 +1,14 @@
 # from typing import List, Optional
-
+import ipaddress
+from typing import List
 from pydantic import BaseModel
 
 
 class WireguardClientConfigBase(BaseModel):
     # Shared properties
-    ip_address: str
-    allowed_ips: str
-    windbox: int
+    ip_address: ipaddress.IPv4Address
+    allowed_ips: List[ipaddress.IPv4Network]
+    windbox_id: int = None
 
 
 class WireguardClientConfigCreate(WireguardClientConfigBase):
@@ -22,7 +23,7 @@ class WireguardClientConfigUpdate(WireguardClientConfigBase):
 
 class WireguardClientConfig(WireguardClientConfigBase):
     # Properties shared by models stored in DB
-    wireguard_client_config_id: int
+    id: int
 
     class Config:
         orm_mode = True
