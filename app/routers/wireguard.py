@@ -1,16 +1,16 @@
 from typing import List
-from fastapi import APIRouter
-from fastapi.params import Depends
-from sqlalchemy.orm.session import Session
+from fastapi import APIRouter,Depends, HTTPException
+from sqlalchemy.orm import Session
 
 from app.crud import crud_wireguard
 from app.dependencies import get_db
-from app.models.models_wireguard import WireguardClientConfig
+from app.schemas.schemas_wireguard import WireguardClientConfig
 from app.utils.feature_flags import feature_flag
 
 
 @feature_flag('api_endpoint_wireguard')
 def get_wireguard_router() -> APIRouter():
+
     router = APIRouter(
         prefix="/wireguard-client",
         tags=["wireguard"],
@@ -18,13 +18,15 @@ def get_wireguard_router() -> APIRouter():
     )
 
     @router.get("/{id}", response_model=WireguardClientConfig)
-    async def read_wireguard_config(*, db: Session = Depends(get_db), id: int):
+    async def read_wireguard_config(*, db: Session = Depends(get_db), id: int) -> WireguardClientConfig:
         wireguard_client_config = crud_wireguard.wireguard_client_config.get(db, id=id)
+        if not wireguard_client_config:
+            raise HTTPException(404)
         return wireguard_client_config
 
-    @router.get("/", response_model=List[WireguardClientConfig])
-    async def read_wireguard_configs(*, db: Session = Depends(get_db)) -> List[WireguardClientConfig]:
-        wireguard_client_configs = crud_wireguard.wireguard.get_multi(db)
-        return wireguard_client_configs
+    # @router.get("/", response_model=List[WireguardClientConfig])
+    # async def read_wireguard_configs(*, db: Session = Depends(get_db)) -> List[WireguardClientConfig]:
+    #     wireguard_client_configs = crud_wireguard.wireguard.get_multi(db)
+    #     return wireguard_client_configs
 
     return router
