@@ -7,10 +7,14 @@ from app.db.database import Base
 class Windbox(Base):
     __tablename__ = "windboxes"
 
-    windbox_id = Column(
+    id = Column(
         Integer,
         primary_key=True,
         index=True,
         autoincrement=True)
     hostname = Column(String)
     wireguard_configs = relationship('WireguardClientConfig', back_populates='windbox')
+    # windpark
+    # company
+    # turbine
+    #
