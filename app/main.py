@@ -34,6 +34,7 @@ def run():
 
 def get_alembic_config():
     import os
+
     from alembic.config import Config
 
     alembic_cfg = Config(f"{os.getcwd()}/alembic.ini")
@@ -52,11 +53,12 @@ def setup_db():
 def make_db_migrations():
     """Autogenerate db migrations using alembic"""
     import argparse
+
     from alembic import command
 
     parser = argparse.ArgumentParser(description='Autogenerate db migrations.')
     parser.add_argument('--message', dest='message', default="!",
-                    help='Add a migration message')
+                        help='Add a migration message')
 
     args = parser.parse_args()
 

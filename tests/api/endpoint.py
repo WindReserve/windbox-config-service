@@ -19,7 +19,7 @@ class BaseTestEndpoint():
 
     @pytest.fixture
     def client(self, get_settings_override):
-        fa_app.dependency_overrides[get_settings] = lambda: get_settings_override # noqa E501
+        fa_app.dependency_overrides[get_settings] = lambda: get_settings_override  # noqa E501
         yield TestClient(fa_app)
 
     @pytest.fixture

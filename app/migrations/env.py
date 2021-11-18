@@ -1,8 +1,8 @@
 from logging.config import fileConfig
 
 from alembic import context
-from app.db.database import Base
 
+from app.db.database import Base
 from app.dependencies import get_settings
 from app.models import models_windbox, models_wireguard
 
