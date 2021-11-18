@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     )
 
     # feature flags
-    flag_api_endpoint_wireguard = False
+    flag_api_endpoint_wireguard = True
 
     def __call__(self, *args: Any, **kwds: Any) -> Any:
         return super().__call__(*args, **kwds)
