@@ -3,24 +3,24 @@
 from pydantic import BaseModel
 
 
-class WireguardBase(BaseModel):
+class WireguardClientConfigBase(BaseModel):
     # Shared properties
     ip_address: str
     allowed_ips: str
     windbox: int
 
 
-class WireguardCreate(WireguardBase):
+class WireguardClientConfigCreate(WireguardClientConfigBase):
     # Properties to receive on item creation
     pass
 
 
-class WireguardUpdate(WireguardBase):
+class WireguardClientConfigUpdate(WireguardClientConfigBase):
     # Properties to receive on item update
     pass
 
 
-class Wireguard(WireguardBase):
+class WireguardClientConfig(WireguardClientConfigBase):
     # Properties shared by models stored in DB
     wireguard_client_config_id: int
 
