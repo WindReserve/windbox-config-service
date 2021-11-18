@@ -19,7 +19,6 @@ class WindboxUpdate(WindboxBase):
 class Windbox(WindboxBase):
     # Properties shared by models stored in DB
     id: int
-    wireguard_config_ids: List[int]
 
     class Config:
         orm_mode = True
