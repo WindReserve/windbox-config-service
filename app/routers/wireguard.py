@@ -1,3 +1,4 @@
+from http import HTTPStatus
 from typing import List, Optional
 from fastapi import APIRouter,Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -38,4 +39,7 @@ def get_wireguard_router() -> APIRouter():
         current_wireguard_config = crud_wireguard.wireguard_client_config.get(db, id)
         return crud_wireguard.wireguard_client_config.update(db, db_obj=current_wireguard_config, obj_in=wireguard_client_config)
 
+    @router.delete("/{id}", response_model=None, status_code=HTTPStatus.NO_CONTENT)
+    async def delete_wireguard_client_config(id: int, db: Session = Depends(get_db)):
+        return crud_wireguard.wireguard_client_config.remove(db=db, id=id)
     return router
