@@ -1,14 +1,16 @@
 import ipaddress
-from sqlalchemy import Column, Integer, String, PickleType
+
+from sqlalchemy import Column, Integer, PickleType, String
 from sqlalchemy.ext.mutable import MutableList
-from sqlalchemy.sql.schema import ForeignKey
 from sqlalchemy.orm import relationship
+from sqlalchemy.sql.schema import ForeignKey
 from sqlalchemy.sql.sqltypes import ARRAY, BLOB
-from sqlalchemy_utils import ScalarListType, force_auto_coercion, IPAddressType
+from sqlalchemy_utils import IPAddressType, ScalarListType, force_auto_coercion
+
 from app.db.database import Base
 
-
 force_auto_coercion()
+
 
 class WireguardClientConfig(Base):
     __tablename__ = "wg_client_configs"
@@ -23,7 +25,6 @@ class WireguardClientConfig(Base):
             name="fk__wireguard_client_config__windboxes"))
     windbox = relationship('Windbox', back_populates='wireguard_configs')
     # server publickey? or rather retrieve directly from vpn server always?
-
 
 
 # class WireguardNatRule(Base):

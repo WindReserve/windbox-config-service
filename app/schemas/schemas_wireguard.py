@@ -1,10 +1,8 @@
 # from typing import List, Optional
 import ipaddress
 from typing import List
+
 from pydantic import BaseModel
-
-
-
 
 
 class WireguardAllowedIPsBase(BaseModel):

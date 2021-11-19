@@ -1,6 +1,8 @@
 from typing import List  # , Optional
 
 from pydantic import BaseModel
+
+
 class WindboxBase(BaseModel):
     # Shared properties
     hostname: str

@@ -13,7 +13,9 @@ class Windbox(Base):
         index=True,
         autoincrement=True)
     hostname = Column(String)
-    wireguard_configs = relationship('WireguardClientConfig', back_populates='windbox')
+    wireguard_configs = relationship(
+        'WireguardClientConfig',
+        back_populates='windbox')
     # windpark
     # company
     # turbine
