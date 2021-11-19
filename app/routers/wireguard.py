@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.crud import crud_wireguard
 from app.dependencies import get_db
-from app.schemas.schemas_wireguard import WireguardClientConfig, WireguardClientConfigCreate
+from app.schemas.schemas_wireguard import WireguardClientConfig, WireguardClientConfigCreate, WireguardClientConfigUpdate
 from app.utils.feature_flags import feature_flag
 
 
@@ -32,5 +32,10 @@ def get_wireguard_router() -> APIRouter():
         if not wireguard_client_config:
             raise HTTPException(404)
         return wireguard_client_config
+
+    @router.put("/{id}", response_model=WireguardClientConfig)
+    async def update_wireguard_client_config(*, id: int, wireguard_client_config: WireguardClientConfigUpdate, db: Session = Depends(get_db)) -> WireguardClientConfig:
+        current_wireguard_config = crud_wireguard.wireguard_client_config.get(db, id)
+        return crud_wireguard.wireguard_client_config.update(db, db_obj=current_wireguard_config, obj_in=wireguard_client_config)
 
     return router
