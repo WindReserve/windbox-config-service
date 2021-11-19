@@ -4,15 +4,17 @@ from sqlalchemy.ext.mutable import MutableList
 from sqlalchemy.sql.schema import ForeignKey
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql.sqltypes import ARRAY, BLOB
-from sqlalchemy_utils import ScalarListType
+from sqlalchemy_utils import ScalarListType, force_auto_coercion, IPAddressType
 from app.db.database import Base
 
+
+force_auto_coercion()
 
 class WireguardClientConfig(Base):
     __tablename__ = "wg_client_configs"
 
     id = Column(Integer, primary_key=True, index=True)
-    ip_address = Column(String)
+    ip_address = Column(IPAddressType)
     allowed_ips = Column(ScalarListType())
     windbox_id = Column(
         Integer,
