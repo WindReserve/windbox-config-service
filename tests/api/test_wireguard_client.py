@@ -80,14 +80,13 @@ class TestWireguardNatRuleNested(BaseTestEndpoint):
         return super().test__create(client)
 
     def test__list(self, client, create_obj, create_dependent_obj):
-        assert create_obj.id == 1
         return super().test__list(client, create_obj)
 
-    def test__read(self, client, create_obj):
-        pass
+    def test__read(self, client, create_obj, create_dependent_obj):
+        return super().test__read(client, create_obj)
 
-    def test__update(self, client, create_obj):
-        pass
+    def test__update(self, client, create_obj, create_dependent_obj):
+        return super().test__update(client, create_obj)
 
     def test__delete(self, client, create_obj):
         pass
