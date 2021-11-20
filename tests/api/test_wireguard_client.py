@@ -8,6 +8,7 @@ class TestWireguardClient(BaseTestEndpoint):
         "allowed_ips": [
             "198.51.100.0/24"
         ],
+        "nat_rules": [],
         "windbox_id": 1,
     }
     update_data = {
@@ -16,6 +17,7 @@ class TestWireguardClient(BaseTestEndpoint):
             "198.51.100.1/32"
         ],
         "windbox_id": 2,
+        "nat_rules": [],
         "id": 1
     }
     endpoint = "/wireguard-client"
