@@ -16,7 +16,7 @@ from app.utils.feature_flags import feature_flag
 
 
 @feature_flag('api_endpoint_wireguard')
-def get_wireguard_router() -> APIRouter():
+def get_wireguard_client_router() -> APIRouter():
 
     router = APIRouter(
         prefix="/wireguard-client",
