@@ -4,6 +4,8 @@ from typing import List
 
 from pydantic import BaseModel
 
+from app.routers import wireguard
+
 
 class WireguardNatRuleBase(BaseModel):
     source_address: ipaddress.IPv4Network = "192.168.178.1/32"
@@ -47,6 +49,28 @@ class WireguardClientConfig(WireguardClientConfigBase):
     # Properties shared by models stored in DB
     id: int
     nat_rules: List[WireguardNatRule]
+
+    class Config:
+        orm_mode = True
+
+
+class WireguardServerConfigBase(BaseModel):
+    organisation_id: int
+    wireguard_ip: ipaddress.IPv4Address
+    wireguard_enpoint: str
+
+
+class WireguardServerConfigCreate(WireguardServerConfigBase):
+    pass
+
+
+class WireguardServerConfigUpdate(WireguardServerConfigBase):
+    pass
+
+
+class WireguardServerConfig(WireguardServerConfigBase):
+    id: int
+    wg_client_configs: List[WireguardClientConfig]
 
     class Config:
         orm_mode = True
