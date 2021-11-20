@@ -28,7 +28,7 @@ def upgrade():
         sa.Column(
             'destination_address',
             sqlalchemy_utils.types.ip_address.IPAddressType(
-                        length=50),
+                length=50),
             nullable=True),
         sa.Column('wg_client_config_id', sa.Integer(), nullable=True),
         sa.ForeignKeyConstraint(
