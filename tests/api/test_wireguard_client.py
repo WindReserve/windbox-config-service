@@ -88,5 +88,5 @@ class TestWireguardNatRuleNested(BaseTestEndpoint):
     def test__update(self, client, create_obj, create_dependent_obj):
         return super().test__update(client, create_obj)
 
-    def test__delete(self, client, create_obj):
-        pass
+    def test__delete(self, client, create_obj, create_dependent_obj):
+        return super().test__delete(client, create_obj)
