@@ -46,7 +46,7 @@ class WireguardClientConfigUpdate(WireguardClientConfigBase):
 class WireguardClientConfig(WireguardClientConfigBase):
     # Properties shared by models stored in DB
     id: int
-    nat_rules: List[WireguardNatRuleCreate]
+    nat_rules: List[WireguardNatRule]
 
     class Config:
         orm_mode = True
