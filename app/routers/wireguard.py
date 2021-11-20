@@ -116,5 +116,11 @@ def get_wireguard_router() -> APIRouter():
             raise HTTPException(404)
         return crud_wireguard.wireguard_nat_rule.update(
             db, db_obj=current_nat_rule, obj_in=nat_rule)
+    
+    @router.delete("/{wg_config_id}/nat-rules/{id}", response_model=None, status_code=HTTPStatus.NO_CONTENT)
+    async def delete_wireguard_client_config_nat_rule(
+        id: int, db: Session = Depends(get_db)
+    ):
+        return crud_wireguard.wireguard_nat_rule.remove(db, id=id)
 
     return router
