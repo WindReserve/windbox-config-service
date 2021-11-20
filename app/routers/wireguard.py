@@ -71,11 +71,13 @@ def get_wireguard_router() -> APIRouter():
     ):
         return crud_wireguard.wireguard_client_config.remove(db=db, id=id)
 
-    @router.get("/{id}/nat-rules", response_model=List[WireguardNatRule])
+    @router.get("/{wg_config_id}/nat-rules", response_model=List[WireguardNatRule])
     async def read_wireguard_client_config_nat_rule(
-        id: int, db: Session = Depends(get_db)
+        wg_config_id: int, db: Session = Depends(get_db)
     ) -> Optional[List[WireguardNatRule]]:
         nat_rules = crud_wireguard.wireguard_nat_rule.get_filtered(
-            db, filters={"wg_client_config_id": id})
+            db, filters={"wg_client_config_id": wg_config_id})
         return nat_rules
+
+
     return router
