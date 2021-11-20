@@ -1,4 +1,5 @@
-from app.models.models_wireguard import WireguardClientConfig
+import pytest
+from app.models.models_wireguard import WireguardClientConfig, WireguardNatRule
 from tests.api.endpoint import BaseTestEndpoint
 
 
@@ -22,3 +23,70 @@ class TestWireguardClient(BaseTestEndpoint):
     }
     endpoint = "/wireguard-client"
     create_obj_cls = WireguardClientConfig
+
+
+# class TestWireguardNatRule(BaseTestEndpoint):
+#     create_data = {
+#       "source_address": "192.168.178.2/32",
+#       "destination_address": "192.168.178.1/32",
+#       "wg_client_config_id": 1
+#     }
+#     update_data = {
+#       "source_address": "192.168.178.2/32",
+#       "destination_address": "192.168.178.1/32",
+#       "wg_client_config_id": 1
+#     }
+#     endpoint = "/nat-rule"
+#     create_obj_cls = WireguardNatRule
+
+
+class TestWireguardNatRuleNested(BaseTestEndpoint):
+    create_data = {
+      "source_address": "192.168.178.2/32",
+      "destination_address": "192.168.178.1/32",
+      "wg_client_config_id": 1
+    }
+
+    update_data = {
+      "source_address": "192.168.178.2/32",
+      "destination_address": "192.168.178.1/32"
+    }
+
+    dependent_data = {
+        "ip_address": "198.51.100.42",
+        "allowed_ips": [
+            "198.51.100.0/24"
+        ],
+        "nat_rules": [],
+        "windbox_id": 1,
+    }
+
+    endpoint = "/wireguard-client/1/nat-rules"
+    create_obj_cls = WireguardNatRule
+
+    # TODO: refactor into BaseDependentTestEndpoint
+    @pytest.fixture
+    def create_dependent_obj(self, db):
+        obj = WireguardClientConfig(**self.dependent_data)
+        db.begin()
+        db.add(obj)
+        db.commit()
+        yield obj
+        db.rollback()
+
+    def test__create(self, client, create_dependent_obj):
+
+        return super().test__create(client)
+
+    def test__list(self, client, create_obj, create_dependent_obj):
+        assert create_obj.id == 1
+        return super().test__list(client, create_obj)
+
+    def test__read(self, client, create_obj):
+        pass
+
+    def test__update(self, client, create_obj):
+        pass
+
+    def test__delete(self, client, create_obj):
+        pass
