@@ -3,7 +3,9 @@
 from app.crud.base import CRUDBase
 from app.models.models_wireguard import WireguardClientConfig, WireguardNatRule
 from app.schemas.schemas_wireguard import (WireguardClientConfigCreate,
-                                           WireguardClientConfigUpdate, WireguardNatRuleCreate, WireguardNatRuleUpdate)
+                                           WireguardClientConfigUpdate,
+                                           WireguardNatRuleCreate,
+                                           WireguardNatRuleUpdate)
 
 # import models, schemas
 
@@ -16,7 +18,8 @@ class CRUDWireguardClientConfig(
 wireguard_client_config = CRUDWireguardClientConfig(WireguardClientConfig)
 
 
-class CRUDWireguardNatRule(CRUDBase[WireguardNatRule, WireguardNatRuleCreate, WireguardNatRuleUpdate]):
+class CRUDWireguardNatRule(
+        CRUDBase[WireguardNatRule, WireguardNatRuleCreate, WireguardNatRuleUpdate]):
     pass
 
 

@@ -8,7 +8,8 @@ from app.crud import crud_wireguard
 from app.dependencies import get_db
 from app.schemas.schemas_wireguard import (WireguardClientConfig,
                                            WireguardClientConfigCreate,
-                                           WireguardClientConfigUpdate, WireguardNatRule)
+                                           WireguardClientConfigUpdate,
+                                           WireguardNatRule)
 from app.utils.feature_flags import feature_flag
 
 
@@ -51,10 +52,10 @@ def get_wireguard_router() -> APIRouter():
                    status_code=HTTPStatus.NO_CONTENT)
     async def delete_wireguard_client_config(id: int, db: Session = Depends(get_db)):
         return crud_wireguard.wireguard_client_config.remove(db=db, id=id)
-    
 
     @router.get("/{id}/nat-rules", response_model=List[WireguardNatRule])
     async def read_wireguard_client_config_nat_rule(id: int, db: Session = Depends(get_db)) -> Optional[List[WireguardNatRule]]:
-        nat_rules = crud_wireguard.wireguard_nat_rule.get_filtered(db, filters={"wg_client_config_id": id})
+        nat_rules = crud_wireguard.wireguard_nat_rule.get_filtered(
+            db, filters={"wg_client_config_id": id})
         return nat_rules
     return router
