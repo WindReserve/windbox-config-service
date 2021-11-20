@@ -124,3 +124,15 @@ def get_wireguard_client_router() -> APIRouter():
         return crud_wireguard.wireguard_nat_rule.remove(db, id=id)
 
     return router
+
+
+@feature_flag('api_endpoint_wireguard')
+def get_wireguard_server_router() -> APIRouter():
+    router = APIRouter(
+        prefix="/wireguard-server",
+        tags=["wireguard"],
+        dependencies=[Depends(get_db)]
+    )
+    
+    
+    return router

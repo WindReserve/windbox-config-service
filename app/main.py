@@ -7,6 +7,7 @@ def create_app():
     app = FastAPI()
 
     app.include_router(wireguard.get_wireguard_client_router())
+    app.include_router(wireguard.get_wireguard_server_router())
     app.include_router(windbox.router)
 
     @app.get("/")
