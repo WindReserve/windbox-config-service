@@ -9,7 +9,7 @@ from app.dependencies import get_db
 from app.schemas.schemas_wireguard import (WireguardClientConfig,
                                            WireguardClientConfigCreate,
                                            WireguardClientConfigUpdate,
-                                           WireguardNatRule)
+                                           WireguardNatRule, WireguardNatRuleCreate)
 from app.utils.feature_flags import feature_flag
 
 
@@ -70,6 +70,14 @@ def get_wireguard_router() -> APIRouter():
         id: int, db: Session = Depends(get_db)
     ):
         return crud_wireguard.wireguard_client_config.remove(db=db, id=id)
+
+
+    # NAT rules
+    @router.post("/{wg_config_id}/nat-rules", response_model=WireguardNatRule)
+    async def create_wireguard_client_config_nat_rule(
+        wg_config_id: int, nat_rule: WireguardNatRuleCreate, db: Session = Depends(get_db)
+    ) -> Optional[WireguardNatRule]:
+        return crud_wireguard.wireguard_nat_rule.create(db, obj_in=nat_rule, parent={"wg_client_config_id": wg_config_id})
 
     @router.get("/{wg_config_id}/nat-rules", response_model=List[WireguardNatRule])
     async def read_wireguard_client_config_nat_rule(
