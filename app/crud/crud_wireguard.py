@@ -1,9 +1,9 @@
 # from sqlalchemy.orm import Session
 
 from app.crud.base import CRUDBase
-from app.models.models_wireguard import WireguardClientConfig
+from app.models.models_wireguard import WireguardClientConfig, WireguardNatRule
 from app.schemas.schemas_wireguard import (WireguardClientConfigCreate,
-                                           WireguardClientConfigUpdate)
+                                           WireguardClientConfigUpdate, WireguardNatRuleCreate, WireguardNatRuleUpdate)
 
 # import models, schemas
 
@@ -15,6 +15,12 @@ class CRUDWireguardClientConfig(
 
 wireguard_client_config = CRUDWireguardClientConfig(WireguardClientConfig)
 
+
+class CRUDWireguardNatRule(CRUDBase[WireguardNatRule, WireguardNatRuleCreate, WireguardNatRuleUpdate]):
+    pass
+
+
+wireguard_nat_rule = CRUDWireguardNatRule(WireguardNatRule)
 
 # def get_windbox(db: Session, windbox_id: int):
 # return db.query(WireguardClientConfig).filter(WireguardClientConfig.id
