@@ -8,7 +8,6 @@ from pydantic import BaseModel
 class WireguardNatRuleBase(BaseModel):
     source_address: ipaddress.IPv4Network = "192.168.178.1/32"
     destination_address: ipaddress.IPv4Network = "192.168.178.0/24"
-    wireguard_config_id: int
 
 
 class WireguardNatRuleCreate(WireguardNatRuleBase):
@@ -21,6 +20,7 @@ class WireguardNatRuleUpdate(WireguardNatRuleBase):
 
 class WireguardNatRule(WireguardNatRuleBase):
     id: int
+    wg_client_config_id: int
 
     class Config:
         orm_mode = True
