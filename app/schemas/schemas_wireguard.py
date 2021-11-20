@@ -31,7 +31,6 @@ class WireguardClientConfigBase(BaseModel):
     ip_address: ipaddress.IPv4Address
     allowed_ips: List[ipaddress.IPv4Network] = ["192.168.178.0/24"]
     windbox_id: int = None
-    nat_rules: List[WireguardNatRuleCreate]
 
 
 class WireguardClientConfigCreate(WireguardClientConfigBase):
@@ -47,6 +46,7 @@ class WireguardClientConfigUpdate(WireguardClientConfigBase):
 class WireguardClientConfig(WireguardClientConfigBase):
     # Properties shared by models stored in DB
     id: int
+    nat_rules: List[WireguardNatRuleCreate]
 
     class Config:
         orm_mode = True
