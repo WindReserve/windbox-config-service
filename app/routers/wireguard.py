@@ -11,7 +11,7 @@ from app.schemas.schemas_wireguard import (WireguardClientConfig,
                                            WireguardClientConfigUpdate,
                                            WireguardNatRule,
                                            WireguardNatRuleCreate,
-                                           WireguardNatRuleUpdate)
+                                           WireguardNatRuleUpdate, WireguardServerConfig, WireguardServerConfigCreate)
 from app.utils.feature_flags import feature_flag
 
 
@@ -133,6 +133,13 @@ def get_wireguard_server_router() -> APIRouter():
         tags=["wireguard"],
         dependencies=[Depends(get_db)]
     )
-    
-    
+
+    @router.post("/", response_model=WireguardServerConfig)
+    async def create_wireguard_server_config(
+        *,
+        wg_server_config: WireguardServerConfigCreate,
+        db: Session = Depends(get_db)
+    ) -> WireguardServerConfig:
+        return crud_wireguard.wireguard_server_config.create(db, obj_in=wg_server_config)
+
     return router
