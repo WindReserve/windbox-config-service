@@ -5,25 +5,21 @@ from typing import List
 from pydantic import BaseModel
 
 
-class WireguardAllowedIPsBase(BaseModel):
-    # Share properties
-    ip_range: ipaddress.IPv4Network
-    wg_client_config_id: int
+class WireguardNatRuleBase(BaseModel):
+    source_address: ipaddress.IPv4Network = "192.168.178.0/32"
+    destination_address: ipaddress.IPv4Network = "192.168.178.0/24"
+    wireguard_config_id: int
 
 
-class WireguardAllowedIPsCreate(WireguardAllowedIPsBase):
+class WireguardNatRuleCreate(WireguardNatRuleBase):
     pass
 
 
-class WireguardAllowedIPsUpdate(WireguardAllowedIPsBase):
+class WireguardNatRuleUpdate(WireguardNatRuleBase):
     pass
 
 
-class WireguardAllowedIPsNested(BaseModel):
-    ip_range: ipaddress.IPv4Network = "192.168.178.0/24"
-
-
-class WireguardAllowedIPs(WireguardAllowedIPsBase):
+class WireguardNatRule(WireguardNatRuleBase):
     id: int
 
     class Config:
@@ -35,6 +31,7 @@ class WireguardClientConfigBase(BaseModel):
     ip_address: ipaddress.IPv4Address
     allowed_ips: List[ipaddress.IPv4Network] = ["192.168.178.0/24"]
     windbox_id: int = None
+    nat_rules: List[WireguardNatRuleCreate]
 
 
 class WireguardClientConfigCreate(WireguardClientConfigBase):
