@@ -4,6 +4,7 @@ from sqlalchemy.sql.schema import ForeignKey
 from sqlalchemy_utils import IPAddressType, ScalarListType, force_auto_coercion
 
 from app.db.database import Base
+from app.schemas.types import IPNetworkType
 
 force_auto_coercion()
 
@@ -30,8 +31,8 @@ class WireguardNatRule(Base):
     __tablename__ = "wg_nat_rules"
 
     id = Column(Integer, primary_key=True, index=True)
-    source_address = Column(IPAddressType)
-    destination_address = Column(IPAddressType)
+    source_address = Column(IPNetworkType)
+    destination_address = Column(IPNetworkType)
     wg_client_config_id = Column(Integer, ForeignKey('wg_client_configs.id'))
     wg_client_config = relationship(
         'WireguardClientConfig',
