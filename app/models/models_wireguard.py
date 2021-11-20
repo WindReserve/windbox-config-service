@@ -24,13 +24,18 @@ class WireguardClientConfig(Base):
             "windboxes.id",
             name="fk__wireguard_client_config__windboxes"))
     windbox = relationship('Windbox', back_populates='wireguard_configs')
+    nat_rules = relationship('WireguardNatRule', back_populates='wg_client_config')
     # server publickey? or rather retrieve directly from vpn server always?
 
 
-# class WireguardNatRule(Base):
-#     __tablename__ = "wireguard_nat_rule"
+class WireguardNatRule(Base):
+    __tablename__ = "wg_nat_rules"
 
-#     id = Column(Integer, primary_key=True, index=True)
-#     # source
-#     # destination
-#     # wireguard_client = relation
+    id = Column(Integer, primary_key=True, index=True)
+    source_address = Column(IPAddressType)
+    destination_address = Column(IPAddressType)
+    wg_client_config_id = Column(Integer, ForeignKey('wg_client_configs.id'))
+    wg_client_config = relationship('WireguardClientConfig', back_populates='nat_rules')
+    # source
+    # destination
+    # wireguard_client = relation
