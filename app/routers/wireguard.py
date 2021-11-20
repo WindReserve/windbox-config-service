@@ -73,19 +73,28 @@ def get_wireguard_router() -> APIRouter():
 
 
     # NAT rules
-    @router.post("/{wg_config_id}/nat-rules", response_model=WireguardNatRule)
+    @router.post("/{wg_config_id}/nat-rules/", response_model=WireguardNatRule)
     async def create_wireguard_client_config_nat_rule(
         wg_config_id: int, nat_rule: WireguardNatRuleCreate, db: Session = Depends(get_db)
     ) -> Optional[WireguardNatRule]:
         return crud_wireguard.wireguard_nat_rule.create(db, obj_in=nat_rule, parent={"wg_client_config_id": wg_config_id})
 
-    @router.get("/{wg_config_id}/nat-rules", response_model=List[WireguardNatRule])
-    async def read_wireguard_client_config_nat_rule(
+    @router.get("/{wg_config_id}/nat-rules/", response_model=List[WireguardNatRule])
+    async def read_wireguard_client_config_nat_rules(
         wg_config_id: int, db: Session = Depends(get_db)
     ) -> Optional[List[WireguardNatRule]]:
         nat_rules = crud_wireguard.wireguard_nat_rule.get_filtered(
             db, filters={"wg_client_config_id": wg_config_id})
         return nat_rules
+
+    @router.get("/{wg_config_id}/nat-rules/{id}", response_model=WireguardNatRule)
+    async def read_wireguard_client_config_nat_rule(
+        wg_config_id: int, id: int, db: Session = Depends(get_db)
+    ) -> Optional[WireguardNatRule]:
+        nat_rule = crud_wireguard.wireguard_nat_rule.get(db, id=id)
+        if not nat_rule:
+            raise HTTPException(404)
+        return nat_rule
 
 
     return router
