@@ -52,8 +52,13 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
             self.model).filter_by(
             **filters).offset(skip).limit(limit).all()
 
-    def create(self, db: Session, *, obj_in: CreateSchemaType) -> ModelType:
+    def create(self, db: Session, *, obj_in: CreateSchemaType, parent: dict = {}) -> ModelType:
         obj_in_data = jsonable_encoder(obj_in)
+
+        if(len(parent) > 0):
+            parent_id_key = list(parent)[0]
+            obj_in_data[parent_id_key] = parent[parent_id_key]
+
         db_obj = self.model(**obj_in_data)  # type: ignore
         db.add(db_obj)
         db.commit()
