@@ -1,4 +1,5 @@
 import pytest
+
 from app.models.models_wireguard import WireguardClientConfig, WireguardNatRule
 from tests.api.endpoint import BaseTestEndpoint
 
@@ -42,14 +43,14 @@ class TestWireguardClient(BaseTestEndpoint):
 
 class TestWireguardNatRuleNested(BaseTestEndpoint):
     create_data = {
-      "source_address": "192.168.178.2/32",
-      "destination_address": "192.168.178.1/32",
-      "wg_client_config_id": 1
+        "source_address": "192.168.178.2/32",
+        "destination_address": "192.168.178.1/32",
+        "wg_client_config_id": 1
     }
 
     update_data = {
-      "source_address": "192.168.178.2/32",
-      "destination_address": "192.168.178.1/32"
+        "source_address": "192.168.178.2/32",
+        "destination_address": "192.168.178.1/32"
     }
 
     dependent_data = {

@@ -1,5 +1,5 @@
 from ipaddress import ip_network
-from typing import Optional
+
 import six
 from sqlalchemy import types
 from sqlalchemy_utils.exceptions import ImproperlyConfigured
