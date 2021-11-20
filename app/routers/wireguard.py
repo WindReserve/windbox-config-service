@@ -23,18 +23,26 @@ def get_wireguard_router() -> APIRouter():
     )
 
     @router.post("/", response_model=WireguardClientConfig)
-    async def create_wireguard_config(*, wireguard_config: WireguardClientConfigCreate, db: Session = Depends(get_db)) -> WireguardClientConfig:
+    async def create_wireguard_config(
+        *,
+        wireguard_config: WireguardClientConfigCreate,
+        db: Session = Depends(get_db)
+    ) -> WireguardClientConfig:
         return crud_wireguard.wireguard_client_config.create(
             db, obj_in=wireguard_config)
 
     @router.get("/", response_model=List[WireguardClientConfig])
-    async def read_wireguard_configs(*, db: Session = Depends(get_db)) -> List[WireguardClientConfig]:
-        wireguard_client_configs = crud_wireguard.wireguard_client_config.get_multi(
-            db)
+    async def read_wireguard_configs(
+        *, db: Session = Depends(get_db)
+    ) -> List[WireguardClientConfig]:
+        wireguard_client_configs = crud_wireguard \
+            .wireguard_client_config.get_multi(db)
         return wireguard_client_configs
 
     @router.get("/{id}", response_model=WireguardClientConfig)
-    async def read_wireguard_config(*, db: Session = Depends(get_db), id: int) -> Optional[WireguardClientConfig]:
+    async def read_wireguard_config(
+        *, db: Session = Depends(get_db), id: int
+    ) -> Optional[WireguardClientConfig]:
         wireguard_client_config = crud_wireguard.wireguard_client_config.get(
             db, id=id)
         if not wireguard_client_config:
@@ -42,19 +50,31 @@ def get_wireguard_router() -> APIRouter():
         return wireguard_client_config
 
     @router.put("/{id}", response_model=WireguardClientConfig)
-    async def update_wireguard_client_config(*, id: int, wireguard_client_config: WireguardClientConfigUpdate, db: Session = Depends(get_db)) -> WireguardClientConfig:
+    async def update_wireguard_client_config(
+        *,
+        id: int,
+        wireguard_client_config: WireguardClientConfigUpdate,
+        db: Session = Depends(get_db)
+    ) -> WireguardClientConfig:
         current_wireguard_config = crud_wireguard.wireguard_client_config.get(
             db, id)
         return crud_wireguard.wireguard_client_config.update(
-            db, db_obj=current_wireguard_config, obj_in=wireguard_client_config)
+            db,
+            db_obj=current_wireguard_config,
+            obj_in=wireguard_client_config
+        )
 
     @router.delete("/{id}", response_model=None,
                    status_code=HTTPStatus.NO_CONTENT)
-    async def delete_wireguard_client_config(id: int, db: Session = Depends(get_db)):
+    async def delete_wireguard_client_config(
+        id: int, db: Session = Depends(get_db)
+    ):
         return crud_wireguard.wireguard_client_config.remove(db=db, id=id)
 
     @router.get("/{id}/nat-rules", response_model=List[WireguardNatRule])
-    async def read_wireguard_client_config_nat_rule(id: int, db: Session = Depends(get_db)) -> Optional[List[WireguardNatRule]]:
+    async def read_wireguard_client_config_nat_rule(
+        id: int, db: Session = Depends(get_db)
+    ) -> Optional[List[WireguardNatRule]]:
         nat_rules = crud_wireguard.wireguard_nat_rule.get_filtered(
             db, filters={"wg_client_config_id": id})
         return nat_rules

@@ -11,7 +11,11 @@ from app.schemas.schemas_wireguard import (WireguardClientConfigCreate,
 
 
 class CRUDWireguardClientConfig(
-        CRUDBase[WireguardClientConfig, WireguardClientConfigCreate, WireguardClientConfigUpdate]):
+        CRUDBase[
+            WireguardClientConfig,
+            WireguardClientConfigCreate,
+            WireguardClientConfigUpdate
+        ]):
     pass
 
 
@@ -19,7 +23,11 @@ wireguard_client_config = CRUDWireguardClientConfig(WireguardClientConfig)
 
 
 class CRUDWireguardNatRule(
-        CRUDBase[WireguardNatRule, WireguardNatRuleCreate, WireguardNatRuleUpdate]):
+        CRUDBase[
+            WireguardNatRule,
+            WireguardNatRuleCreate,
+            WireguardNatRuleUpdate
+        ]):
     pass
 
 

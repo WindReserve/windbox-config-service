@@ -1,10 +1,6 @@
-import ipaddress
-
-from sqlalchemy import Column, Integer, PickleType, String
-from sqlalchemy.ext.mutable import MutableList
+from sqlalchemy import Column, Integer
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql.schema import ForeignKey
-from sqlalchemy.sql.sqltypes import ARRAY, BLOB
 from sqlalchemy_utils import IPAddressType, ScalarListType, force_auto_coercion
 
 from app.db.database import Base
