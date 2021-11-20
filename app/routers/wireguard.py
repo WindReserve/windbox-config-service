@@ -102,5 +102,14 @@ def get_wireguard_router() -> APIRouter():
         if not nat_rule:
             raise HTTPException(404)
         return nat_rule
+    
+    @router.put("/{wg_config_id}/nat-rules/{id}", response_model=WireguardNatRule)
+    async def update_wireguard_client_config_nat_rule(
+        wg_config_id: int, id: int, nat_rule:WireguardNatRuleUpdate, db: Session = Depends(get_db)
+    ) -> Optional[WireguardNatRule]:
+        current_nat_rule = crud_wireguard.wireguard_nat_rule.get(db, id=id)
+        if not current_nat_rule:
+            raise HTTPException(404)
+        return crud_wireguard.wireguard_nat_rule.update(db, db_obj=current_nat_rule, obj_in=nat_rule)
 
     return router
