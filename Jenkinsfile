@@ -4,17 +4,15 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo 'Building..'
-                echo 'Installing Poetry..'
-                sh 'make ci'
+                echo 'Building Docker image..'
+                sh 'docker build -t config-service:latest'
             }
         }
         stage('Test') {
             steps {
                 echo 'Testing..'
-                sh '/var/lib/jenkins/.local/bin/poetry env use python3.8'
-                sh '/var/lib/jenkins/.local/bin/poetry install'
-                sh '/var/lib/jenkins/.local/bin/poetry run ci'
+                sh 'docker build -t config-service:test --target test-env'
+                sh 'docker run --rm config-service: test'
             }
         }
         stage('Deploy production') {
