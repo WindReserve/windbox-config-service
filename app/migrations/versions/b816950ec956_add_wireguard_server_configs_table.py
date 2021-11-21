@@ -7,8 +7,7 @@ Create Date: 2021-11-20 23:18:33.746625
 """
 from alembic import op
 import sqlalchemy as sa
-import sqlalchemy_utils
-
+import sqlalchemy_utils  # noqa: F401
 
 # revision identifiers, used by Alembic.
 revision = 'b816950ec956'
