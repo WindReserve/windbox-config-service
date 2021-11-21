@@ -13,7 +13,7 @@ pipeline {
                 echo 'Testing..'
                 sh 'docker build . -t config-service:test --target test-env'
                 sh 'touch tests/results.xml'
-                sh 'docker run --rm -v $(pwd)/tests/results.xml /config-service/tests/results.xml config-service:test'
+                sh 'docker run --rm -v $(pwd)/tests/results.xml:/config-service/tests/results.xml config-service:test'
             }
         }
         stage('Deploy production') {
