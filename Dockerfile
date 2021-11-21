@@ -24,7 +24,7 @@ RUN ~/.poetry/bin/poetry install
 
 COPY ./tests /config-service/tests
 
-CMD ["/root/.poetry/bin/poetry", "run", "test"]
+CMD ["/root/.poetry/bin/poetry", "run", "ci"]
 
 
 # Run production image
