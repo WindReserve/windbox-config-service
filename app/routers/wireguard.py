@@ -63,6 +63,8 @@ def get_wireguard_client_router() -> APIRouter():
     ) -> WireguardClientConfig:
         current_wireguard_config = crud_wireguard.wireguard_client_config.get(
             db, id)
+        if not current_wireguard_config:
+            raise HTTPException(404)
         return crud_wireguard.wireguard_client_config.update(
             db,
             db_obj=current_wireguard_config,
@@ -74,6 +76,9 @@ def get_wireguard_client_router() -> APIRouter():
     async def delete_wireguard_client_config(
         id: int, db: Session = Depends(get_db)
     ):
+        wg_config = crud_wireguard.wireguard_client_config.get(db, id=id)
+        if not wg_config:
+            raise HTTPException(404)
         return crud_wireguard.wireguard_client_config.remove(db=db, id=id)
 
     # NAT rules
@@ -125,6 +130,9 @@ def get_wireguard_client_router() -> APIRouter():
     async def delete_wireguard_client_config_nat_rule(
         id: int, db: Session = Depends(get_db)
     ):
+        nat_rule = crud_wireguard.wireguard_nat_rule.get(db, id=id)
+        if not nat_rule:
+            raise HTTPException(404)
         return crud_wireguard.wireguard_nat_rule.remove(db, id=id)
 
     return router
