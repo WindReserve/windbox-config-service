@@ -12,6 +12,7 @@ class TestWireguardClient(BaseTestEndpoint):
         ],
         "nat_rules": [],
         "windbox_id": 1,
+        "wg_server_config_id": 1
     }
     update_data = {
         "ip_address": "198.51.100.45",
@@ -20,7 +21,7 @@ class TestWireguardClient(BaseTestEndpoint):
         ],
         "windbox_id": 2,
         "nat_rules": [],
-        "id": 1
+        "wg_server_config_id": 1
     }
     endpoint = "/wireguard-client"
     create_obj_cls = WireguardClientConfig
@@ -60,6 +61,7 @@ class TestWireguardNatRuleNested(BaseTestEndpoint):
         ],
         "nat_rules": [],
         "windbox_id": 1,
+        "wg_server_config_id": 1
     }
 
     endpoint = "/wireguard-client/1/nat-rules"
