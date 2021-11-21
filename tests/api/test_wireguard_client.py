@@ -75,9 +75,9 @@ class TestWireguardNatRuleNested(BaseTestEndpoint):
         yield obj
         db.rollback()
 
-    def test__create(self, client, create_dependent_obj):
+    def test__create(self, client, db, create_dependent_obj):
 
-        return super().test__create(client)
+        return super().test__create(client, db)
 
     def test__list(self, client, create_obj, create_dependent_obj):
         return super().test__list(client, create_obj)

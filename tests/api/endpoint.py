@@ -33,7 +33,7 @@ class BaseTestEndpoint():
         yield obj
         db.rollback()
 
-    def test__create(self, client):
+    def test__create(self, client, db):
         response = client.post(f"{self.endpoint}/", json=self.create_data)
 
         assert response.status_code == 200
@@ -45,11 +45,10 @@ class BaseTestEndpoint():
         assert "id" in data
         obj_id = data["id"]
 
-        response = client.get(f"{self.endpoint}/{obj_id}")
-        assert response.status_code == 200, response.text
-        data = response.json()
+        db_obj = db.query(self.create_obj_cls).filter(self.create_obj_cls.id == obj_id).first()
+
         for key in self.create_data.keys():
-            assert data[key] == self.create_data[key]
+            assert str(getattr(db_obj,key)) == str(self.create_data[key])
 
         assert data["id"] == obj_id
 
