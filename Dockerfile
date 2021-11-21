@@ -1,6 +1,6 @@
 FROM python:3.8 AS build-env
 
-RUN apt update && apt upgrade -y
+RUN apt update && apt upgrade -y && apt install netcat -y
 
 WORKDIR /config-service
 
@@ -9,6 +9,10 @@ COPY ./poetry.lock /config-service/poetry.lock
 COPY ./pyproject.toml /config-service/pyproject.toml
 
 COPY ./alembic.ini /config-service/alembic.ini
+
+COPY ./entrypoint.sh /config-service/entrypoint.sh
+
+RUN chmod +x /config-service/entrypoint.sh
 
 RUN curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/get-poetry.py | python -
 
@@ -30,6 +34,6 @@ CMD ["/root/.poetry/bin/poetry", "run", "ci"]
 # Run production image
 FROM build-env AS prod-env
 
-RUN ~/.poetry/bin/poetry run setup-db
+ENTRYPOINT [ "/config-service/entrypoint.sh" ]
 
 CMD ["/root/.poetry/bin/poetry", "run", "uvicorn", "app.main:app", "--proxy-headers", "--host", "0.0.0.0", "--port", "80"]
