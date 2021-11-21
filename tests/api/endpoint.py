@@ -89,10 +89,11 @@ class BaseTestEndpoint():
             assert data[key] == self.update_data[key]
 
         # TODO: refactor to check in dn imstead of using GET
+        # db_obj = db.query(self.create_obj_cls).filter(
+        #     self.create_obj_cls.id == create_obj.id).first()
         response = client.get(f"{self.endpoint}/{create_obj.id}")
 
         assert response.status_code == 200
-        db_obj = db.query(self.create_obj_cls).filter(self.create_obj_cls.id == create_obj.id).first()
 
         data = response.json()
 
