@@ -24,15 +24,17 @@ pipeline {
             }
             steps {
                 echo 'Deploying....'
+                sh 'docker-compose up -d'
             }
         }
 
         stage('Deploy staging') {
-            when {
-                branch 'develop'
-            }
+            // when {
+            //     branch 'develop'
+            // }
             steps {
                 echo 'Deploying....'
+                sh 'docker-compose up -d'
             }
         }
     }
