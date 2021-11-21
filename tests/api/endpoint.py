@@ -74,8 +74,8 @@ class BaseTestEndpoint():
         for key in self.create_obj_cls.__table__.columns.keys():
             assert str(data[key]) == str(getattr(create_obj, key))
 
-    def test__update(self, client, create_obj):
-        response = client.put(
+    def test__update(self, client, db, create_obj):
+        response =  client.put(
             f"{self.endpoint}/{create_obj.id}",
             json=self.update_data)
 
@@ -88,21 +88,25 @@ class BaseTestEndpoint():
         for key in self.update_data.keys():
             assert data[key] == self.update_data[key]
 
+        # TODO: refactor to check in dn imstead of using GET
         response = client.get(f"{self.endpoint}/{create_obj.id}")
 
         assert response.status_code == 200
+        db_obj = db.query(self.create_obj_cls).filter(self.create_obj_cls.id == create_obj.id).first()
 
         data = response.json()
 
         assert data["id"] == create_obj.id
 
         for key in self.update_data.keys():
+            #assert str(getattr(db_obj, key)) == str(self.update_data[key])
             assert data[key] == self.update_data[key]
 
     def test__delete(self, client, create_obj):
         response = client.delete(f"{self.endpoint}/{create_obj.id}")
         assert response.status_code == 204
 
+        # TODO: refactor to check in dn imstead of using GET
         response = client.get(f"{self.endpoint}/{create_obj.id}")
         assert response.status_code == 404
 
