@@ -16,6 +16,15 @@ RUN ~/.poetry/bin/poetry install --no-dev
 
 COPY ./app /config-service/app
 
+
+# Install Dependencies and copy tests
+FROM build-env AS test-env
+
+RUN ~/.poetry/bin/poetry install
+
+COPY ./tests /config-service/tests
+
+CMD ["/root/.poetry/bin/poetry", "run", "test"]
 RUN ~/.poetry/bin/poetry run setup-db
 
 CMD ["/root/.poetry/bin/poetry", "run", "uvicorn", "app.main:app", "--proxy-headers", "--host", "0.0.0.0", "--port", "80"]
