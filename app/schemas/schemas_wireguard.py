@@ -59,6 +59,7 @@ class WireguardServerConfig(WireguardServerConfigBase):
     class Config:
         orm_mode = True
 
+
 class WireguardClientConfigBase(BaseModel):
     # Shared properties
     ip_address: ipaddress.IPv4Address
@@ -85,6 +86,3 @@ class WireguardClientConfig(WireguardClientConfigBase):
 
     class Config:
         orm_mode = True
-
-
-
