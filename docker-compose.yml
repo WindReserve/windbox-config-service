@@ -18,3 +18,11 @@ services:
     environment:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: config
+
+  traefik:
+    image: traefik:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - traefik-certs:/etc/traefik/acme/
+    networks:
+      traefik-public:
