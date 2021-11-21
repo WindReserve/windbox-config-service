@@ -5,13 +5,13 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Docker image..'
-                sh 'docker build -t config-service:latest'
+                sh 'docker build . -t config-service:latest'
             }
         }
         stage('Test') {
             steps {
                 echo 'Testing..'
-                sh 'docker build -t config-service:test --target test-env'
+                sh 'docker build . -t config-service:test --target test-env'
                 sh 'docker run --rm config-service: test'
             }
         }
