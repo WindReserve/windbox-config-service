@@ -57,7 +57,7 @@ class WireguardClientConfig(WireguardClientConfigBase):
 class WireguardServerConfigBase(BaseModel):
     organisation_id: int
     wireguard_ip: ipaddress.IPv4Address
-    wireguard_enpoint: str
+    wireguard_endpoint: str
 
 
 class WireguardServerConfigCreate(WireguardServerConfigBase):
