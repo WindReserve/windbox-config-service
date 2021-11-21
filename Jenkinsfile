@@ -12,7 +12,7 @@ pipeline {
             steps {
                 echo 'Testing..'
                 sh 'docker build . -t config-service:test --target test-env'
-                sh 'docker run --rm config-service: test'
+                sh 'docker run --rm config-service:test'
             }
         }
         stage('Deploy production') {
