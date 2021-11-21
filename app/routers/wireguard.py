@@ -13,7 +13,8 @@ from app.schemas.schemas_wireguard import (WireguardClientConfig,
                                            WireguardNatRuleCreate,
                                            WireguardNatRuleUpdate,
                                            WireguardServerConfig,
-                                           WireguardServerConfigCreate, WireguardServerConfigUpdate)
+                                           WireguardServerConfigCreate,
+                                           WireguardServerConfigUpdate)
 from app.utils.feature_flags import feature_flag
 
 
@@ -157,14 +158,15 @@ def get_wireguard_server_router() -> APIRouter():
     async def read_wireguard_server_config(
         *, db: Session = Depends(get_db), id: int
     ) -> Optional[WireguardClientConfig]:
-        wireguard_config = crud_wireguard.wireguard_server_config.get(db, id=id)
+        wireguard_config = crud_wireguard.wireguard_server_config.get(
+            db, id=id)
         if not wireguard_config:
             raise HTTPException(404)
         return wireguard_config
 
     @router.put("/{id}", response_model=WireguardServerConfig)
     async def update_wireguard_server_config(
-        *, 
+        *,
         id: int,
         wireguard_server_config: WireguardServerConfigUpdate,
         db: Session = Depends(get_db)
@@ -179,8 +181,10 @@ def get_wireguard_server_router() -> APIRouter():
             obj_in=wireguard_server_config
         )
 
-    @router.delete("/{id}", response_model=None, status_code=HTTPStatus.NO_CONTENT)
-    async def delete_wireguard_server_config(id: int, db: Session = Depends(get_db)):
+    @router.delete("/{id}", response_model=None,
+                   status_code=HTTPStatus.NO_CONTENT)
+    async def delete_wireguard_server_config(
+            id: int, db: Session = Depends(get_db)):
         wg_config = crud_wireguard.wireguard_server_config.get(db, id=id)
         if not wg_config:
             raise HTTPException(404)
