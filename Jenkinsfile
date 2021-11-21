@@ -6,6 +6,8 @@ pipeline {
             steps {
                 echo 'Building Docker image..'
                 sh 'docker build . -t config-service:latest'
+                sh 'docker tag config-service:latest localhost:5000/config-service:latest'
+                sh 'docker push localhost:5000/config-service:latest'
             }
         }
         stage('Test') {
