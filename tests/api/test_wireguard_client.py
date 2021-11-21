@@ -50,8 +50,9 @@ class TestWireguardNatRuleNested(BaseTestEndpoint):
     }
 
     update_data = {
-        "source_address": "192.168.178.2/32",
-        "destination_address": "192.168.178.1/32"
+        "source_address": "192.168.179.2/32",
+        "destination_address": "192.168.179.1/32",
+        "wg_client_config_id": 1
     }
 
     dependent_data = {
