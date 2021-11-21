@@ -27,33 +27,6 @@ class WireguardNatRule(WireguardNatRuleBase):
         orm_mode = True
 
 
-class WireguardClientConfigBase(BaseModel):
-    # Shared properties
-    ip_address: ipaddress.IPv4Address
-    allowed_ips: List[ipaddress.IPv4Network] = ["192.168.178.0/24"]
-    windbox_id: int = None
-    wg_server_config_id: int = None
-
-
-class WireguardClientConfigCreate(WireguardClientConfigBase):
-    # Properties to receive on item creation
-    pass
-
-
-class WireguardClientConfigUpdate(WireguardClientConfigBase):
-    # Properties to receive on item update
-    pass
-
-
-class WireguardClientConfig(WireguardClientConfigBase):
-    # Properties shared by models stored in DB
-    id: int
-    nat_rules: List[WireguardNatRule]
-
-    class Config:
-        orm_mode = True
-
-
 class WireguardServerConfigBase(BaseModel):
     organisation_id: int
     wireguard_ip: ipaddress.IPv4Address
@@ -82,7 +55,36 @@ class WireguardServerConfigUpdate(WireguardServerConfigBase):
 
 class WireguardServerConfig(WireguardServerConfigBase):
     id: int
-    wg_client_configs: List[WireguardClientConfig]
 
     class Config:
         orm_mode = True
+
+class WireguardClientConfigBase(BaseModel):
+    # Shared properties
+    ip_address: ipaddress.IPv4Address
+    allowed_ips: List[ipaddress.IPv4Network] = ["192.168.178.0/24"]
+    windbox_id: int = None
+    wg_server_config_id: int = None
+    wg_server_config: WireguardServerConfig = None
+
+
+class WireguardClientConfigCreate(WireguardClientConfigBase):
+    # Properties to receive on item creation
+    pass
+
+
+class WireguardClientConfigUpdate(WireguardClientConfigBase):
+    # Properties to receive on item update
+    pass
+
+
+class WireguardClientConfig(WireguardClientConfigBase):
+    # Properties shared by models stored in DB
+    id: int
+    nat_rules: List[WireguardNatRule]
+
+    class Config:
+        orm_mode = True
+
+
+
