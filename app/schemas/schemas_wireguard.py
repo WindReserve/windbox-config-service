@@ -33,6 +33,7 @@ class WireguardClientConfigBase(BaseModel):
     ip_address: ipaddress.IPv4Address
     allowed_ips: List[ipaddress.IPv4Network] = ["192.168.178.0/24"]
     windbox_id: int = None
+    wg_server_config_id: int = None
 
 
 class WireguardClientConfigCreate(WireguardClientConfigBase):
