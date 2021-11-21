@@ -45,10 +45,12 @@ class BaseTestEndpoint():
         assert "id" in data
         obj_id = data["id"]
 
-        db_obj = db.query(self.create_obj_cls).filter(self.create_obj_cls.id == obj_id).first()
+        db_obj = db.query(
+            self.create_obj_cls).filter(
+            self.create_obj_cls.id == obj_id).first()
 
         for key in self.create_data.keys():
-            assert str(getattr(db_obj,key)) == str(self.create_data[key])
+            assert str(getattr(db_obj, key)) == str(self.create_data[key])
 
         assert data["id"] == obj_id
 
@@ -75,7 +77,7 @@ class BaseTestEndpoint():
             assert str(data[key]) == str(getattr(create_obj, key))
 
     def test__update(self, client, db, create_obj):
-        response =  client.put(
+        response = client.put(
             f"{self.endpoint}/{create_obj.id}",
             json=self.update_data)
 
@@ -100,7 +102,7 @@ class BaseTestEndpoint():
         assert data["id"] == create_obj.id
 
         for key in self.update_data.keys():
-            #assert str(getattr(db_obj, key)) == str(self.update_data[key])
+            # assert str(getattr(db_obj, key)) == str(self.update_data[key])
             assert data[key] == self.update_data[key]
 
     def test__delete(self, client, create_obj):

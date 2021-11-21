@@ -11,7 +11,9 @@ from app.schemas.schemas_wireguard import (WireguardClientConfig,
                                            WireguardClientConfigUpdate,
                                            WireguardNatRule,
                                            WireguardNatRuleCreate,
-                                           WireguardNatRuleUpdate, WireguardServerConfig, WireguardServerConfigCreate)
+                                           WireguardNatRuleUpdate,
+                                           WireguardServerConfig,
+                                           WireguardServerConfigCreate)
 from app.utils.feature_flags import feature_flag
 
 
@@ -116,8 +118,9 @@ def get_wireguard_client_router() -> APIRouter():
             raise HTTPException(404)
         return crud_wireguard.wireguard_nat_rule.update(
             db, db_obj=current_nat_rule, obj_in=nat_rule)
-    
-    @router.delete("/{wg_config_id}/nat-rules/{id}", response_model=None, status_code=HTTPStatus.NO_CONTENT)
+
+    @router.delete("/{wg_config_id}/nat-rules/{id}",
+                   response_model=None, status_code=HTTPStatus.NO_CONTENT)
     async def delete_wireguard_client_config_nat_rule(
         id: int, db: Session = Depends(get_db)
     ):
@@ -140,6 +143,7 @@ def get_wireguard_server_router() -> APIRouter():
         wg_server_config: WireguardServerConfigCreate,
         db: Session = Depends(get_db)
     ) -> WireguardServerConfig:
-        return crud_wireguard.wireguard_server_config.create(db, obj_in=wg_server_config)
+        return crud_wireguard.wireguard_server_config.create(
+            db, obj_in=wg_server_config)
 
     return router

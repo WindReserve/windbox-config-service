@@ -1,13 +1,11 @@
 # from typing import List, Optional
 import ipaddress
 from typing import List
-
-from pydantic import BaseModel, validator, ValidationError
-from pydantic.networks import stricturl
-
-from app.routers import wireguard
-
 from urllib.parse import urlparse
+
+from pydantic import BaseModel, ValidationError, validator
+
+
 class WireguardNatRuleBase(BaseModel):
     source_address: ipaddress.IPv4Network = "192.168.178.1/32"
     destination_address: ipaddress.IPv4Network = "192.168.178.0/24"
@@ -66,13 +64,12 @@ class WireguardServerConfigBase(BaseModel):
         url = urlparse(f"//{v}")
         if url.hostname is not None and \
             url.port is not None and \
-                url.scheme is '':
+                url.scheme == '':
             return url.geturl()[2:]
         else:
             raise ValidationError(
                 "Endpoint must be of format vpn.example.com:51820"
-                )
-
+            )
 
 
 class WireguardServerConfigCreate(WireguardServerConfigBase):
