@@ -7,4 +7,14 @@ services:
       - 8000:80
     restart: always
     environment:
+      DATABASE: "postgres"
+      DATABASE_HOST: "config-db"
+      DATABASE_PORT: 5432
       DATABASE_URL: "postgresql://postgres:password@config-db/config"
+  
+
+  config-db:
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: config
