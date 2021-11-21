@@ -41,6 +41,9 @@ class CRUDWireguardServerConfig(
         WireguardServerConfigUpdate
     ]):
     pass
+
+
+wireguard_server_config = CRUDWireguardServerConfig(WireguardServerConfig)
 # def get_windbox(db: Session, windbox_id: int):
 # return db.query(WireguardClientConfig).filter(WireguardClientConfig.id
 # == windbox_id).first()
