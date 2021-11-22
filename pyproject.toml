@@ -11,6 +11,7 @@ SQLAlchemy = "^1.4.26"
 uvicorn = {extras = ["standard"], version = "^0.15.0"}
 alembic = "^1.7.4"
 SQLAlchemy-Utils = "^0.37.9"
+psycopg2 = "^2.9.2"
 
 [tool.poetry.dev-dependencies]
 flake8 = "^4.0.1"
@@ -19,6 +20,7 @@ pytest = "^6.2.5"
 isort = "^5.10.0"
 pytest-mock = "^3.6.1"
 requests = "^2.26.0"
+pytest-cov = "^3.0.0"
 
 [tool.poetry.scripts]
 start =  "app.main:run"

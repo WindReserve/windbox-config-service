@@ -4,17 +4,18 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo 'Building..'
-                echo 'Installing Poetry..'
-                sh 'make ci'
+                echo 'Building Docker image..'
+                sh 'docker build . -t config-service:latest'
+                sh 'docker tag config-service:latest localhost:5000/config-service:latest'
+                sh 'docker push localhost:5000/config-service:latest'
             }
         }
         stage('Test') {
             steps {
                 echo 'Testing..'
-                sh '/var/lib/jenkins/.local/bin/poetry env use python3.8'
-                sh '/var/lib/jenkins/.local/bin/poetry install'
-                sh '/var/lib/jenkins/.local/bin/poetry run ci'
+                sh 'docker build . -t config-service:test --target test-env'
+                sh 'touch tests/results.xml'
+                sh 'docker run --rm -v $(pwd)/tests/results.xml:/config-service/tests/results.xml config-service:test'
             }
         }
         stage('Deploy production') {
@@ -23,15 +24,19 @@ pipeline {
             }
             steps {
                 echo 'Deploying....'
+                sh 'docker-compose up -d'
             }
         }
 
         stage('Deploy staging') {
-            when {
-                branch 'develop'
-            }
+            // when {
+            //     branch 'develop'
+            // }
             steps {
                 echo 'Deploying....'
+                sh 'docker-compose down'
+                sh 'docker container prune -f'
+                sh 'docker-compose up -d'
             }
         }
     }
