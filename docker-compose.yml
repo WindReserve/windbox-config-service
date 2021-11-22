@@ -27,6 +27,7 @@ services:
 
   config-db:
     image: postgres
+    container_name: config-db
     environment:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: config
