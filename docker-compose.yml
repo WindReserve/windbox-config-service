@@ -44,3 +44,5 @@ networks:
   traefik-public:
 
 
+volumes:
+  traefik-certs:
