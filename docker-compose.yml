@@ -11,19 +11,19 @@ services:
       DATABASE_HOST: "config-db"
       DATABASE_PORT: 5432
       DATABASE_URL: "postgresql://postgres:password@config-db/config"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.config-service-http.rule=Host(`config-service.windreserve.de`)"
-      - "traefik.http.routers.config-service-http.entrypoints=web"
-      - "traefik.http.routers.config-service-http.middlewares=redirect-web-to-websecure@internal"
-      - "traefik.http.routers.config-service-https.rule=Host(`config-service.windreserve.de`)"
-      - "traefik.http.routers.config-service-https.entrypoints=websecure"
-      - "traefik.http.routers.config-service-https.tls=true"
-      - "traefik.http.routers.config-service-https.service=config-service"
-      - "traefik.http.routers.config-service-https.tls.certresolver=le"
-      - "traefik.http.services.config-service-https.loadbalancer.server.port=80"
-    networks:
-      - traefik-public
+    # labels:
+    #   - "traefik.enable=true"
+    #   - "traefik.http.routers.config-service-http.rule=Host(`config-service.windreserve.de`)"
+    #   - "traefik.http.routers.config-service-http.entrypoints=web"
+    #   - "traefik.http.routers.config-service-http.middlewares=redirect-web-to-websecure@internal"
+    #   - "traefik.http.routers.config-service-https.rule=Host(`config-service.windreserve.de`)"
+    #   - "traefik.http.routers.config-service-https.entrypoints=websecure"
+    #   - "traefik.http.routers.config-service-https.tls=true"
+    #   - "traefik.http.routers.config-service-https.service=config-service"
+    #   - "traefik.http.routers.config-service-https.tls.certresolver=le"
+    #   - "traefik.http.services.config-service-https.loadbalancer.server.port=80"
+    # networks:
+    #   - traefik-public
 
   config-db:
     image: postgres
@@ -33,17 +33,17 @@ services:
       POSTGRES_DB: config
   
 
-  traefik:
-    image: traefik:latest
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - traefik-certs:/etc/traefik/acme/
-    networks:
-      traefik-public:
+  # traefik:
+  #   image: traefik:latest
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #     - traefik-certs:/etc/traefik/acme/
+  #   networks:
+  #     traefik-public:
 
-networks:
-  traefik-public:
+# networks:
+#   traefik-public:
 
 
-volumes:
-  traefik-certs:
+# volumes:
+#   traefik-certs:
