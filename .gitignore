@@ -7,3 +7,5 @@ config.db
 config.test.db
 
 tests/results
+tests/results.xml
+.coverage
