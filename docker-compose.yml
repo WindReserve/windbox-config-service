@@ -22,12 +22,15 @@ services:
       - "traefik.http.routers.config-service-https.service=config-service"
       - "traefik.http.routers.config-service-https.tls.certresolver=le"
       - "traefik.http.services.config-service-https.loadbalancer.server.port=80"
+    networks:
+      - traefik-public
 
   config-db:
     image: postgres
     environment:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: config
+  
 
   traefik:
     image: traefik:latest
@@ -36,3 +39,8 @@ services:
       - traefik-certs:/etc/traefik/acme/
     networks:
       traefik-public:
+
+networks:
+  traefik-public:
+
+
