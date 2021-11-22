@@ -35,6 +35,7 @@ pipeline {
             steps {
                 echo 'Deploying....'
                 sh 'docker-compose down'
+                sh 'docker container prune -f'
                 sh 'docker-compose up -d'
             }
         }
