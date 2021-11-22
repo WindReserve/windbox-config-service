@@ -29,6 +29,9 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
     def get(self, db: Session, id: Any) -> Optional[ModelType]:
         return db.query(self.model).filter(self.model.id == id).first()
 
+    # TODO: Change to use get_attr(self.id_field_name)
+    # This requires adding of id_field_name to self.model: BaseModel
+
     #
     #  Potentially better implementation of get_multi:
     # https://github.com/acidjunk/fastapi-postgres-boilerplate/blob/558ac100977c7c6c9bb45d709c51f172aba2f988/server/crud/base.py#L39
@@ -38,8 +41,29 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
     ) -> List[ModelType]:
         return db.query(self.model).offset(skip).limit(limit).all()
 
-    def create(self, db: Session, *, obj_in: CreateSchemaType) -> ModelType:
+    def get_filtered(
+            self,
+            db: Session,
+            *,
+            filters: dict = {},
+            skip: int = 0,
+            limit: int = 100) -> List[ModelType]:
+        return db.query(
+            self.model).filter_by(
+            **filters).offset(skip).limit(limit).all()
+
+    def create(
+            self,
+            db: Session,
+            *,
+            obj_in: CreateSchemaType,
+            parent: dict = {}) -> ModelType:
         obj_in_data = jsonable_encoder(obj_in)
+
+        if(len(parent) > 0):
+            parent_id_key = list(parent)[0]
+            obj_in_data[parent_id_key] = parent[parent_id_key]
+
         db_obj = self.model(**obj_in_data)  # type: ignore
         db.add(db_obj)
         db.commit()

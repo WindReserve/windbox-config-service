@@ -6,7 +6,8 @@ def create_app():
 
     app = FastAPI()
 
-    app.include_router(wireguard.get_wireguard_router())
+    app.include_router(wireguard.get_wireguard_client_router())
+    app.include_router(wireguard.get_wireguard_server_router())
     app.include_router(windbox.router)
 
     @app.get("/")
@@ -32,15 +33,39 @@ def run():
     uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
 
 
-def setup_db():
-    """Setup or update the database using alembic"""
+def get_alembic_config():
     import os
 
-    from alembic import command
     from alembic.config import Config
 
     alembic_cfg = Config(f"{os.getcwd()}/alembic.ini")
+
+    return alembic_cfg
+
+
+def setup_db():
+    """Setup or update the database using alembic"""
+    from alembic import command
+
+    alembic_cfg = get_alembic_config()
     command.upgrade(alembic_cfg, "head")
+
+
+def make_db_migrations():
+    """Autogenerate db migrations using alembic"""
+    import argparse
+
+    from alembic import command
+
+    parser = argparse.ArgumentParser(description='Autogenerate db migrations.')
+    parser.add_argument('--message', dest='message', default="!",
+                        help='Add a migration message')
+
+    args = parser.parse_args()
+
+    alembic_cfg = get_alembic_config()
+    # message = "Generating migrations"
+    command.revision(alembic_cfg, autogenerate=True, message=args.message)
 
 
 def test():

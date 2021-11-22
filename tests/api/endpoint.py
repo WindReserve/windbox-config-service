@@ -19,7 +19,7 @@ class BaseTestEndpoint():
 
     @pytest.fixture
     def client(self, get_settings_override):
-        fa_app.dependency_overrides[get_settings] = lambda: get_settings_override # noqa E501
+        fa_app.dependency_overrides[get_settings] = lambda: get_settings_override  # noqa E501
         yield TestClient(fa_app)
 
     @pytest.fixture
@@ -33,7 +33,7 @@ class BaseTestEndpoint():
         yield obj
         db.rollback()
 
-    def test__create(self, client):
+    def test__create(self, client, db):
         response = client.post(f"{self.endpoint}/", json=self.create_data)
 
         assert response.status_code == 200
@@ -45,11 +45,12 @@ class BaseTestEndpoint():
         assert "id" in data
         obj_id = data["id"]
 
-        response = client.get(f"{self.endpoint}/{obj_id}")
-        assert response.status_code == 200, response.text
-        data = response.json()
+        db_obj = db.query(
+            self.create_obj_cls).filter(
+            self.create_obj_cls.id == obj_id).first()
+
         for key in self.create_data.keys():
-            assert data[key] == self.create_data[key]
+            assert str(getattr(db_obj, key)) == str(self.create_data[key])
 
         assert data["id"] == obj_id
 
@@ -63,7 +64,7 @@ class BaseTestEndpoint():
 
         # TODO: create fixture to compare data to create_obj
         for key in self.create_obj_cls.__table__.columns.keys():
-            assert data[0][key] == getattr(create_obj, key)
+            assert str(data[0][key]) == str(getattr(create_obj, key))
 
     def test__read(self, client, create_obj):
         response = client.get(f"{self.endpoint}/{create_obj.id}")
@@ -73,9 +74,9 @@ class BaseTestEndpoint():
 
         # TODO: use same fixture as in test__list
         for key in self.create_obj_cls.__table__.columns.keys():
-            assert data[key] == getattr(create_obj, key)
+            assert str(data[key]) == str(getattr(create_obj, key))
 
-    def test__update(self, client, create_obj):
+    def test__update(self, client, db, create_obj):
         response = client.put(
             f"{self.endpoint}/{create_obj.id}",
             json=self.update_data)
@@ -89,6 +90,9 @@ class BaseTestEndpoint():
         for key in self.update_data.keys():
             assert data[key] == self.update_data[key]
 
+        # TODO: refactor to check in dn imstead of using GET
+        # db_obj = db.query(self.create_obj_cls).filter(
+        #     self.create_obj_cls.id == create_obj.id).first()
         response = client.get(f"{self.endpoint}/{create_obj.id}")
 
         assert response.status_code == 200
@@ -98,12 +102,14 @@ class BaseTestEndpoint():
         assert data["id"] == create_obj.id
 
         for key in self.update_data.keys():
+            # assert str(getattr(db_obj, key)) == str(self.update_data[key])
             assert data[key] == self.update_data[key]
 
     def test__delete(self, client, create_obj):
         response = client.delete(f"{self.endpoint}/{create_obj.id}")
         assert response.status_code == 204
 
+        # TODO: refactor to check in dn imstead of using GET
         response = client.get(f"{self.endpoint}/{create_obj.id}")
         assert response.status_code == 404
 
