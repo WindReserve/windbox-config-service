@@ -28,15 +28,25 @@ pipeline {
             }
         }
 
-        stage('Deploy staging') {
+        stage('Deploy') {
             // when {
             //     branch 'develop'
             // }
             steps {
                 echo 'Deploying....'
-                sh 'docker-compose down'
-                sh 'docker container prune -f'
-                sh 'docker-compose up -d'
+                // run pipline in github.com/windreserve/windbox
+                // instead of rebuilding the same pipeline here
+                //
+                build 'windbox-deploy'
+                // git pull deploy repo
+                // ansible playbook 
+                // ansiblePlaybook {
+                //     playbook: '/path/to/playbook',
+                //     inventory: '/path/to/inventory'
+                // }
+                // sh 'docker-compose down'
+                // sh 'docker container prune -f'
+                // sh 'docker-compose up -d'
             }
         }
     }
