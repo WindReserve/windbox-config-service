@@ -1,6 +1,6 @@
 # windbox-config-service <!-- omit in TOC -->
 
-Config service as RESTful API for the WindBox project. Built with FastAPI
+This is the config-service for the [WindBox](https://github.com/WindReserve/WindBox) backend. It provides as RESTful HTTP API for creating, reading, updating and deleting configuration for the windbox hardware. This configuration currently includes the WireGuard VPN, which is used to create a private network between all the windboxes. In the future, this API will serve for all of the configuration needed by the WindBox.
 
 ## Contents <!-- omit in TOC -->
 
@@ -17,7 +17,6 @@ Config service as RESTful API for the WindBox project. Built with FastAPI
     - [Testing](#testing)
     - [Linting](#linting)
     - [Formatting](#formatting)
-
 
 ## API Documentation
 
