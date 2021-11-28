@@ -12,10 +12,7 @@ pipeline {
         }
         stage('Test') {
             steps {
-                echo 'Testing..'
-                sh 'docker build . -t config-service:test --target test-env'
-                sh 'touch tests/results.xml tests/coverage.xml'
-                sh 'docker run --rm -v $(pwd)/tests/results.xml:/config-service/tests/results.xml -v $(pwd)/tests/coverage.xml:/config-service/tests/coverage.xml config-service:test'
+                sh label: "View Code Coverage Report", script: "echo '$JENKINS_URL/job/$JOB_NAME/job/tools%252F$BRANCH_NAME/$BUILD_NUMBER/cobertura/'"
             }
         }
 
