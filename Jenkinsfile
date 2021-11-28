@@ -5,9 +5,9 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Docker image..'
-                sh 'docker build . -t config-service:latest'
-                sh 'docker tag config-service:latest localhost:5000/config-service:latest'
-                sh 'docker push localhost:5000/config-service:latest'
+                sh label: 'Building Production Docker Image', script: 'docker build . -t config-service:latest'
+                sh label: 'Tag Docker Image', script: 'docker tag config-service:latest localhost:5000/config-service:latest'
+                sh label: 'Push Docker Image to private registry', script: 'docker push localhost:5000/config-service:latest'
             }
         }
         stage('Test') {
