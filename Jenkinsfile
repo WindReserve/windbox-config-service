@@ -15,7 +15,8 @@ pipeline {
                 sh label: 'Building Testing Docker Image', script: 'docker build . -t config-service:test --target test-env'
                 sh label: 'Create result and coverage files', script: 'touch tests/results.xml tests/coverage.xml'
                 sh label: 'Run tests in Docker image', script: 'docker run --rm -v $(pwd)/tests/results.xml:/config-service/tests/results.xml -v $(pwd)/tests/coverage.xml:/config-service/tests/coverage.xml config-service:test'
-                sh label: "View Code Coverage Report", script: "echo ${JOB_URL}'job/'$(echo $BRANCH_NAME | sed -e 's/\//%252F/g')'/'${BUILD_NUMBER}'/cobertura/'"
+                env.BRANCH_NAME_URLENCODED = sh returnStdout: true, script: 'echo $BRANCHNAME | sed -e \'s/\\//%252F/g\''
+                sh label: "View Code Coverage Report", script: "echo '${JOB_URL}job/$BRANCH_NAME_URLENCODED/$BUILD_NUMBER/cobertura/'"
             }
         }
 
