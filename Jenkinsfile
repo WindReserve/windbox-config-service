@@ -15,7 +15,7 @@ pipeline {
                 sh label: 'Building Testing Docker Image', script: 'docker build . -t config-service:test --target test-env'
                 sh label: 'Create result and coverage files', script: 'touch tests/results.xml tests/coverage.xml'
                 sh label: 'Run tests in Docker image', script: 'docker run --rm -v $(pwd)/tests/results.xml:/config-service/tests/results.xml -v $(pwd)/tests/coverage.xml:/config-service/tests/coverage.xml config-service:test'
-                sh label: "View Code Coverage Report", script: "echo '${JENKINS_URL}job/${JOB_NAME}/job/tools%252F${BRANCH_NAME}/${BUILD_NUMBER}/cobertura/'"
+                sh label: "View Code Coverage Report", script: "echo '${JENKINS_URL}job/${JOB_BASE_NAME}/job/${BRANCH_NAME}/${BUILD_NUMBER}/cobertura/'"
             }
         }
 
