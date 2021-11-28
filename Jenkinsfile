@@ -14,17 +14,8 @@ pipeline {
             steps {
                 echo 'Testing..'
                 sh 'docker build . -t config-service:test --target test-env'
-                sh 'touch tests/results.xml'
-                sh 'docker run --rm -v $(pwd)/tests/results.xml:/config-service/tests/results.xml config-service:test'
-            }
-        }
-        stage('Deploy production') {
-            when {
-                branch 'main'
-            }
-            steps {
-                echo 'Deploying....'
-                sh 'docker-compose up -d'
+                sh 'touch tests/results.xml tests/coverage.xml'
+                sh 'docker run --rm -v $(pwd)/tests/results.xml:/config-service/tests/results.xml -v $(pwd)/tests/coverage.xml:/config-service/tests/coverage.xml config-service:test'
             }
         }
 
