@@ -37,7 +37,7 @@ pipeline {
                 // run pipline in github.com/windreserve/windbox
                 // instead of rebuilding the same pipeline here
                 //
-                build 'windbox-deploy'
+                build 'windbox'
                 // git pull deploy repo
                 // ansible playbook 
                 // ansiblePlaybook {
