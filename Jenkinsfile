@@ -29,9 +29,9 @@ pipeline {
         }
 
         stage('Deploy') {
-            // when {
-            //     branch 'develop'
-            // }
+            when {
+                branch 'develop'
+            }
             steps {
                 echo 'Deploying....'
                 // run pipline in github.com/windreserve/windbox
