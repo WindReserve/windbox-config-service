@@ -78,8 +78,9 @@ def test_ci():
     """Run tests using pytest"""
     import subprocess
     subprocess.call(["pytest",
+                    "tests/",
                      "--cov",
-                     "tests/",
+                     "app/",
                      "--junit-xml=./tests/results.xml",
                      "--cov-fail-under=80",
                      "--cov-report=xml:./tests/coverage.xml",
