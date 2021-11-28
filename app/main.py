@@ -86,6 +86,14 @@ def test_ci():
                      "--cov-report=xml:./tests/coverage.xml",
                      "--cov-branch"])
 
+    with open('./tests/coverage.xml', 'r') as file:
+        data = file.read()
+
+        data = data.replace('filename="', 'filename="app/')
+
+    with open('./tests/coverage.xml', 'w') as file:
+        file.write(data)
+
 
 def lint():
     """Lint code using flake8"""
