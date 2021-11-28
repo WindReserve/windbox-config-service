@@ -77,7 +77,22 @@ def test():
 def test_ci():
     """Run tests using pytest"""
     import subprocess
-    subprocess.call(["pytest", "tests/", "--junit-xml=./tests/results.xml"])
+    subprocess.call(["pytest",
+                    "tests/",
+                     "--cov",
+                     "app/",
+                     "--junit-xml=./tests/results.xml",
+                     "--cov-fail-under=80",
+                     "--cov-report=xml:./tests/coverage.xml",
+                     "--cov-branch"])
+
+    with open('./tests/coverage.xml', 'r') as file:
+        data = file.read()
+
+        data = data.replace('filename="', 'filename="app/')
+
+    with open('./tests/coverage.xml', 'w') as file:
+        file.write(data)
 
 
 def lint():
