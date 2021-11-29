@@ -26,19 +26,8 @@ pipeline {
                 echo 'Deploying....'
                 sh label: 'Tag Docker Image', script: "docker tag config-service:$BUILD_TAG localhost:5000/config-service:latest"
                 sh label: 'Push Docker Image to private registry', script: 'docker push localhost:5000/config-service:latest'
-                // run pipline in github.com/windreserve/windbox
-                // instead of rebuilding the same pipeline here
-                //
+
                 build job: 'WindBox/main', wait: false
-                // git pull deploy repo
-                // ansible playbook 
-                // ansiblePlaybook {
-                //     playbook: '/path/to/playbook',
-                //     inventory: '/path/to/inventory'
-                // }
-                // sh 'docker-compose down'
-                // sh 'docker container prune -f'
-                // sh 'docker-compose up -d'
             }
         }
     }
