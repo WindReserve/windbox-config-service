@@ -11,6 +11,9 @@ class Settings(BaseSettings):
         "postgresql://user:password@127.0.0.1:5432/db"
     environment: str = "DEVELOPMENT"
 
+    rabbitmq_host: str = 'localhost'
+    rabbitmq_exchange: str = 'config-changes'
+
     # feature flags
     flag_api_endpoint_wireguard = True
 
