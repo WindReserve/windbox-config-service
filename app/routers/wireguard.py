@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.crud import crud_wireguard
-from app.dependencies import get_db
+from app.dependencies import get_db, publish_message
 from app.schemas.schemas_wireguard import (WireguardClientConfig,
                                            WireguardClientConfigCreate,
                                            WireguardClientConfigUpdate,
@@ -33,8 +33,10 @@ def get_wireguard_client_router() -> APIRouter():
         wireguard_config: WireguardClientConfigCreate,
         db: Session = Depends(get_db)
     ) -> WireguardClientConfig:
-        return crud_wireguard.wireguard_client_config.create(
+        db_obj = crud_wireguard.wireguard_client_config.create(
             db, obj_in=wireguard_config)
+        publish_message({"hostname": '192.168.158.143', 'config_id': db_obj.id})
+        return db_obj
 
     @router.get("/", response_model=List[WireguardClientConfig])
     async def read_wireguard_configs(
