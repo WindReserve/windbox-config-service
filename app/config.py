@@ -12,6 +12,8 @@ class Settings(BaseSettings):
         "DATABASE_URL",
         "sqlite:///./config.db"
     )
+    rabbitmq_host: str = 'localhost'
+    rabbitmq_exchange: str = 'config-changes'
 
     # feature flags
     flag_api_endpoint_wireguard = True
