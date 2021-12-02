@@ -1,6 +1,7 @@
 # from sqlalchemy.orm import Session
 
-from app.crud.base import CRUDBase
+from typing import Type
+from app.crud.base import CRUDBase, ModelType
 from app.models.models_wireguard import (WireguardClientConfig,
                                          WireguardNatRule,
                                          WireguardServerConfig)
@@ -20,7 +21,9 @@ class CRUDWireguardClientConfig(
             WireguardClientConfigCreate,
             WireguardClientConfigUpdate
         ]):
-    pass
+    def __init__(self, model: Type[ModelType]):
+        super().__init__(model)
+        self.publish_message_on_update = True
 
 
 wireguard_client_config = CRUDWireguardClientConfig(WireguardClientConfig)
