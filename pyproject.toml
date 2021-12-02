@@ -12,6 +12,7 @@ uvicorn = {extras = ["standard"], version = "^0.15.0"}
 alembic = "^1.7.4"
 SQLAlchemy-Utils = "^0.37.9"
 psycopg2 = "^2.9.2"
+pika = "^1.2.0"
 
 [tool.poetry.dev-dependencies]
 flake8 = "^4.0.1"
