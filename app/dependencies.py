@@ -1,19 +1,16 @@
 import json
-
-from functools import lru_cache
 import logging
+from functools import lru_cache
 from typing import Generator
 
 from fastapi import Depends
-
-
+from pika import BasicProperties, BlockingConnection, ConnectionParameters
 from pika.adapters.blocking_connection import BlockingChannel
 from sqlalchemy.orm.session import Session
 
 from app.config import Settings
 from app.db.session import get_db_session
 
-from pika import BlockingConnection, ConnectionParameters, BasicProperties
 
 @lru_cache()
 def get_settings() -> Settings:
