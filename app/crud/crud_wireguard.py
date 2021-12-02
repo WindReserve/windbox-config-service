@@ -24,6 +24,7 @@ class CRUDWireguardClientConfig(
     def __init__(self, model: Type[ModelType]):
         super().__init__(model)
         self.publish_message_on_update = True
+        self.message_config_id = 'id'
 
 
 wireguard_client_config = CRUDWireguardClientConfig(WireguardClientConfig)
