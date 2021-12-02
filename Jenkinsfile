@@ -1,11 +1,14 @@
 pipeline {
     agent any
+    environment {
+                    COMMIT_ID = sh(returnStdout: true, script: 'git rev-parse --short HEAD').trim()
+    }
 
     stages {
         stage('Build') {
             steps {
                 echo 'Building Docker image..'
-                sh label: 'Building Production Docker Image', script: "docker build . -t config-service:$BUILD_TAG"
+                sh label: 'Building Production Docker Image', script: "docker build . -t config-service:$COMMIT_ID"
             }
         }
         stage('Test') {
@@ -24,7 +27,7 @@ pipeline {
             }
             steps {
                 echo 'Deploying....'
-                sh label: 'Tag Docker Image', script: "docker tag config-service:$BUILD_TAG localhost:5000/config-service:latest"
+                sh label: 'Tag Docker Image', script: "docker tag config-service:$COMMIT_ID localhost:5000/config-service:latest"
                 sh label: 'Push Docker Image to private registry', script: 'docker push localhost:5000/config-service:latest'
 
                 build job: 'WindBox/main', wait: false
