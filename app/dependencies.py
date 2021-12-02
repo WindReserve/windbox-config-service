@@ -1,9 +1,12 @@
 import json
 
 from functools import lru_cache
+import logging
 from typing import Generator
 
-from fastapi.param_functions import Depends
+from fastapi import Depends
+
+
 from pika.adapters.blocking_connection import BlockingChannel
 from sqlalchemy.orm.session import Session
 
@@ -28,11 +31,11 @@ def get_db(
 
 
 def get_message_broker(
-    settings: Settings = Depends(get_settings)
+    rabbitmq_host: str
 ):
     try:
         connection: BlockingConnection = BlockingConnection(
-            ConnectionParameters(host=settings.rabbitmq_host)
+            ConnectionParameters(host=rabbitmq_host)
         )
         channel = connection.channel()
         channel.exchange_declare(
@@ -48,18 +51,23 @@ def get_message_broker(
 def publish_message(
     message: dict,
     config_type: str = 'wireguard',
-    channel: BlockingChannel = Depends(get_message_broker),
-    settings: Settings = Depends(get_settings)
 ):
+    logger = logging.getLogger('fastapi')
+    settings = get_settings()
+    channel = get_message_broker(settings.rabbitmq_host)
 
     properties = BasicProperties(
         content_type='application/json',
         type=f'config.{config_type}'
     )
-    channel.basic_publish(
+    channel.__next__().basic_publish(
         exchange=settings.rabbitmq_exchange,
         routing_key=config_type,
         body=json.dumps(message),
         properties=properties
     )
-    print(f"Published message to route {config_type}")
+    # TODO: refactor to integrate with fastapi logger
+    logger.warning(
+        "Published message to route %s for config id %s",
+        config_type,
+        message["config_id"])
