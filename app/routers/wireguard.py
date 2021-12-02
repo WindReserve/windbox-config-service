@@ -35,7 +35,6 @@ def get_wireguard_client_router() -> APIRouter():
     ) -> WireguardClientConfig:
         db_obj = crud_wireguard.wireguard_client_config.create(
             db, obj_in=wireguard_config)
-        publish_message({"hostname": '192.168.158.143', 'config_id': db_obj.id})
         return db_obj
 
     @router.get("/", response_model=List[WireguardClientConfig])
