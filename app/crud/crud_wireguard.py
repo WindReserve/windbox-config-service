@@ -36,7 +36,10 @@ class CRUDWireguardNatRule(
             WireguardNatRuleCreate,
             WireguardNatRuleUpdate
         ]):
-    pass
+    def __init__(self, model: Type[ModelType]):
+        super().__init__(model)
+        self.publish_message_on_update = True
+        self.message_config_id = 'wg_client_config_id'
 
 
 wireguard_nat_rule = CRUDWireguardNatRule(WireguardNatRule)
@@ -48,6 +51,10 @@ class CRUDWireguardServerConfig(
             WireguardServerConfigCreate,
             WireguardServerConfigUpdate
         ]):
+    # def __init__(self, model: Type[ModelType]):
+    #     super().__init__(model)
+    #     self.publish_message_on_update = True
+    #     self.message_config_id = 'wg_client_config_id'
     pass
 
 
