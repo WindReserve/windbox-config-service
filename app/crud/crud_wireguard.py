@@ -1,6 +1,7 @@
 # from sqlalchemy.orm import Session
 
 from typing import Type
+
 from app.crud.base import CRUDBase, ModelType
 from app.models.models_wireguard import (WireguardClientConfig,
                                          WireguardNatRule,
