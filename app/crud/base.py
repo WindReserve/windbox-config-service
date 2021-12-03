@@ -60,7 +60,8 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
             db: Session,
             *,
             obj_in: CreateSchemaType,
-            parent: dict = {}) -> ModelType:
+            parent: dict = {},
+            publish_message: Any = None) -> ModelType:
         obj_in_data = jsonable_encoder(obj_in)
 
         if(len(parent) > 0):
@@ -73,7 +74,7 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         db.refresh(db_obj)
 
         if self.publish_message_on_update:
-            self.publish_message({
+            publish_message({
                 'message': 'created',
                 'config_id': getattr(db_obj, self.message_config_id)})
 
@@ -84,7 +85,8 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         db: Session,
         *,
         db_obj: ModelType,
-        obj_in: Union[UpdateSchemaType, Dict[str, Any]]
+        obj_in: Union[UpdateSchemaType, Dict[str, Any]],
+        publish_message: Any = None
     ) -> ModelType:
         obj_data = jsonable_encoder(db_obj)
         if isinstance(obj_in, dict):
@@ -99,19 +101,19 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         db.refresh(db_obj)
 
         if self.publish_message_on_update:
-            self.publish_message({
+            publish_message({
                 'message': 'updated',
                 'config_id': getattr(db_obj, self.message_config_id)})
 
         return db_obj
 
-    def remove(self, db: Session, *, id: int) -> ModelType:
+    def remove(self, db: Session, *, id: int, publish_message: Any = None) -> ModelType:
         obj = db.query(self.model).get(id)
         db.delete(obj)
         db.commit()
 
         if self.publish_message_on_update:
-            self.publish_message({
+            publish_message({
                 'message': 'deleted',
                 'config_id': getattr(obj, self.message_config_id)})
 
