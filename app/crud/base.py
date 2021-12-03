@@ -28,6 +28,7 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         self.model = model
         self.publish_message_on_update = False
         self.message_config_id = None
+        self.publish_message = publish_message
 
     def get(self, db: Session, id: Any) -> Optional[ModelType]:
         return db.query(self.model).filter(self.model.id == id).first()
@@ -73,7 +74,7 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         db.refresh(db_obj)
 
         if self.publish_message_on_update:
-            publish_message({
+            self.publish_message({
                 'message': 'created',
                 'config_id': getattr(db_obj, self.message_config_id)})
 
@@ -99,7 +100,7 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         db.refresh(db_obj)
 
         if self.publish_message_on_update:
-            publish_message({
+            self.publish_message({
                 'message': 'updated',
                 'config_id': getattr(db_obj, self.message_config_id)})
 
@@ -111,7 +112,7 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         db.commit()
 
         if self.publish_message_on_update:
-            publish_message({
+            self.publish_message({
                 'message': 'deleted',
                 'config_id': getattr(obj, self.message_config_id)})
 
