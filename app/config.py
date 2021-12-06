@@ -10,7 +10,8 @@ class Settings(BaseSettings):
     items_per_user: int = 50
     sqlalchemy_database_url: str = os.getenv(
         "DATABASE_URL",
-        "sqlite:///./config.db"
+        #"sqlite:///./config.db"
+        "postgresql://postgres:testpassword@127.0.0.1:5432/config"
     )
 
     # feature flags
