@@ -1,5 +1,6 @@
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
+from sqlalchemy.sql.schema import CheckConstraint, ForeignKey
 from sqlalchemy.dialects.postgresql import INET
 from sqlalchemy_utils import IPAddressType, ScalarListType, force_auto_coercion
 
@@ -16,6 +17,11 @@ class WireguardClientConfig(Base):
     #ip_address = Column(IPAddressType)
     ip_address = Column(
         INET,
+        CheckConstraint(
+            r"ip_address ~ ^(10\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){3})|(172\.(1[6-9]|2\d|3[01])\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){2})|(192\.168\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){2})$",
+            name="ck__wireguard_client_config_ip_address"),
+        nullable=False,
+        default='10.0.0.0',
         )
     allowed_ips = Column(ScalarListType())
     windbox_id = Column(
