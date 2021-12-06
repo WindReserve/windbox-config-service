@@ -4,7 +4,7 @@ from alembic import context
 
 from app.db.database import Base
 from app.dependencies import get_settings
-from app.models import models_windbox, models_wireguard  # noqa: F401
+from app.models import models_prometheus, models_windbox, models_wireguard  # noqa: F401
 
 # from sqlalchemy import engine_from_config
 # from sqlalchemy import pool
