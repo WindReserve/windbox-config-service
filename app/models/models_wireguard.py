@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
-from sqlalchemy.sql.schema import ForeignKey
+from sqlalchemy.dialects.postgresql import INET
 from sqlalchemy_utils import IPAddressType, ScalarListType, force_auto_coercion
 
 from app.db.database import Base
@@ -13,7 +13,10 @@ class WireguardClientConfig(Base):
     __tablename__ = "wg_client_configs"
 
     id = Column(Integer, primary_key=True, index=True)
-    ip_address = Column(IPAddressType)
+    #ip_address = Column(IPAddressType)
+    ip_address = Column(
+        INET,
+        )
     allowed_ips = Column(ScalarListType())
     windbox_id = Column(
         Integer,
