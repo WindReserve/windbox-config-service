@@ -14,7 +14,6 @@ class WireguardClientConfig(Base):
     __tablename__ = "wg_client_configs"
 
     id = Column(Integer, primary_key=True, index=True)
-    #ip_address = Column(IPAddressType)
     ip_address = Column(
         INET,
         CheckConstraint(
@@ -23,7 +22,6 @@ class WireguardClientConfig(Base):
         nullable=False,
         default='10.0.0.0',
         )
-    #allowed_ips = Column(ScalarListType())
     allowed_ips = relationship('WireguardClientSubnet', back_populates='wg_client_config')
     windbox_id = Column(
         Integer,
