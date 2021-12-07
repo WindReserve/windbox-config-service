@@ -83,7 +83,6 @@ class WireguardClientSubnet(WireguardClientSubnetBase):
 class WireguardClientConfigBase(BaseModel):
     # Shared properties
     ip_address: ipaddress.IPv4Address
-    allowed_ips: List[WireguardClientSubnet] = ["192.168.178.0/24"]
     wg_server_config_id: int
     windbox_id: int = None
 
@@ -103,6 +102,7 @@ class WireguardClientConfig(WireguardClientConfigBase):
     id: int
     nat_rules: List[WireguardNatRule]
     wg_server_config: WireguardServerConfig = None
+    allowed_ips: List[WireguardClientSubnet] = ["192.168.178.0/24"]
 
     class Config:
         orm_mode = True
