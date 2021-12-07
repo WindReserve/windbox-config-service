@@ -6,7 +6,7 @@ from tests.api.endpoint import BaseTestEndpoint
 
 class TestWireguardClient(BaseTestEndpoint):
     create_data = {
-        "ip_address": "198.51.100.42",
+        "ip_address": "10.11.12.13",
         "allowed_ips": [
             "198.51.100.0/24"
         ],
@@ -15,7 +15,7 @@ class TestWireguardClient(BaseTestEndpoint):
         "wg_server_config_id": 1
     }
     update_data = {
-        "ip_address": "198.51.100.45",
+        "ip_address": "192.168.178.11",
         "allowed_ips": [
             "198.51.100.1/32"
         ],
