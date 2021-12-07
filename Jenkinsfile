@@ -3,7 +3,6 @@ pipeline {
     environment {
                     COMMIT_ID = sh(returnStdout: true, script: 'git rev-parse --short HEAD').trim()
     }
-
     stages {
         stage('Build') {
             steps {
