@@ -60,6 +60,12 @@ See [below](#setup-the-database) for info.
 
 ### Setup the database
 
+The easiest way to get a postgres DB up and running is using Docker.
+
+```zsh
+docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=testpassword -e POSTGRES_DB=config postgres
+```
+
 [Alembic](https://alembic.sqlalchemy.org/en/latest/) is configured to manage database migrations. Initialise a new database or update an existing one using `poetry run setup-db`
 
 ### Run the development server
