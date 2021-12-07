@@ -60,10 +60,30 @@ class WireguardServerConfig(WireguardServerConfigBase):
         orm_mode = True
 
 
+class WindparkSubnetClientBase(BaseModel):
+    name: str
+
+
+class WindparkSubnetClient(WindparkSubnetClientBase):
+    id: int
+
+    class Config:
+        orm_mode = True
+
+
+class WireguardClientSubnetBase(BaseModel):
+    wg_client_config_id: int
+    subnet_clients: List[WindparkSubnetClient]
+
+
+class WireguardClientSubnet(WireguardClientSubnetBase):
+    id: int
+
+
 class WireguardClientConfigBase(BaseModel):
     # Shared properties
     ip_address: ipaddress.IPv4Address
-    allowed_ips: List[ipaddress.IPv4Network] = ["192.168.178.0/24"]
+    allowed_ips: List[WireguardClientSubnet] = ["192.168.178.0/24"]
     wg_server_config_id: int
     windbox_id: int = None
 
