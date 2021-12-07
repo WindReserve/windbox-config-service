@@ -7,6 +7,7 @@ def create_app():
 
     app = FastAPI()
 
+    # TODO: get allowed origins from settings
     origins = [
         "https://windportal.windreserve.de",
         "http://localhost:8081"
