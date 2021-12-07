@@ -1,10 +1,25 @@
 def create_app():
     """Create FastAPI app instance"""
     from fastapi import FastAPI
+    from fastapi.middleware.cors import CORSMiddleware
 
     from app.routers import windbox, wireguard
 
     app = FastAPI()
+
+    # TODO: get allowed origins from settings
+    origins = [
+        "https://windportal.windreserve.de",
+        "http://localhost:8081"
+    ]
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
     app.include_router(wireguard.get_wireguard_client_router())
     app.include_router(wireguard.get_wireguard_server_router())
