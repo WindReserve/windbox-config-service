@@ -18,6 +18,10 @@ def get_db(
 ) -> Generator[Session, None, None]:
     try:
         db: Session = get_db_session(settings.sqlalchemy_database_url)()
+        db.begin()
         yield db
+        db.commit()
+    except:
+        db.rollback()
     finally:
         db.close()
