@@ -9,6 +9,7 @@ def create_app():
 
     # TODO: get allowed origins from settings
     origins = [
+        "https://config-service.windreserve.de"
         "https://windportal.windreserve.de",
         "http://localhost:8081"
     ]
