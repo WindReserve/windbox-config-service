@@ -49,6 +49,17 @@ def override_get_settings_fixture():
 
 @pytest.fixture()
 def db() -> Generator[Session, None, None]:
+
+    # This appends CASCADE to the drop table statement for postgres
+    # Postgres throws an dependent object error otherwise when
+    # setting up the tests
+    from sqlalchemy.schema import DropTable
+    from sqlalchemy.ext.compiler import compiles
+
+    @compiles(DropTable, "postgresql")
+    def _compile_drop_table(element, compiler, **kwargs):
+        return compiler.visit_drop_table(element) + " CASCADE"
+
     database_uri = override_get_settings().sqlalchemy_database_url
     session: Session = get_db_session(database_uri)()
     engine: Engine = session.bind
@@ -57,7 +68,7 @@ def db() -> Generator[Session, None, None]:
 
     # Loop through base metadata and create tables
     for m in target_metadata:
-        m.drop_all(bind=engine)
+        m.drop_all(bind=engine,)
         m.create_all(bind=engine)
 
     yield session
