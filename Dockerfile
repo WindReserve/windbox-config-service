@@ -28,6 +28,8 @@ RUN ~/.poetry/bin/poetry install
 
 COPY ./tests /config-service/tests
 
+ENTRYPOINT [ "/config-service/entrypoint.sh" ]
+
 CMD ["/root/.poetry/bin/poetry", "run", "ci"]
 
 
