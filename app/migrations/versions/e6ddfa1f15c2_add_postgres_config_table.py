@@ -43,7 +43,8 @@ def upgrade():
         sa.ForeignKeyConstraint(
             ['windbox_id'],
             ['windboxes.id'],
-            name='fk__prometheus_target_config__windboxes'),
+            name='fk__prometheus_target_config__windboxes',
+            ondelete="CASCADE"),
         sa.PrimaryKeyConstraint('id'))
     with op.batch_alter_table('prometheus_target_configs', schema=None) as batch_op:
         batch_op.create_index(

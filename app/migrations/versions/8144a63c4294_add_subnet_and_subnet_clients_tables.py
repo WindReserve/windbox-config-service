@@ -32,6 +32,8 @@ def upgrade():
         sa.ForeignKeyConstraint(
             ['wg_client_config_id'],
             ['wg_client_configs.id'],
+            name="fk__wg_client_subnets__wg_client_configs",
+            ondelete='CASCADE'
         ),
         sa.PrimaryKeyConstraint('id'))
     op.create_index(
@@ -43,7 +45,7 @@ def upgrade():
                     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
                     sa.Column('name', sa.String(length=50), nullable=True),
                     sa.Column('wg_client_subnet_id', sa.Integer(), nullable=True),
-                    sa.ForeignKeyConstraint(['wg_client_subnet_id'], ['wg_client_subnets.id'], ),
+                    sa.ForeignKeyConstraint(['wg_client_subnet_id'], ['wg_client_subnets.id'], name="fk__wg_subnet_clients__wg_client_subnets", ondelete='CASCADE'),
                     sa.PrimaryKeyConstraint('id')
                     )
     op.create_index(

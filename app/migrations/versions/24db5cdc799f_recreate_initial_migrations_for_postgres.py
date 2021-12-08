@@ -81,7 +81,7 @@ def upgrade():
         sa.ForeignKeyConstraint(
             ['windbox_id'],
             ['windboxes.id'],
-            name='fk__wireguard_client_config__windboxes'),
+            name='fk__wireguard_client_config__windboxes', ondelete='CASCADE'),
         sa.PrimaryKeyConstraint('id'))
     with op.batch_alter_table('wg_client_configs', schema=None) as batch_op:
         batch_op.create_index(
@@ -94,7 +94,7 @@ def upgrade():
                     sa.Column('source_address', app.schemas.types.IPNetworkType(length=50), nullable=True),
                     sa.Column('destination_address', app.schemas.types.IPNetworkType(length=50), nullable=True),
                     sa.Column('wg_client_config_id', sa.Integer(), nullable=True),
-                    sa.ForeignKeyConstraint(['wg_client_config_id'], ['wg_client_configs.id'], ),
+                    sa.ForeignKeyConstraint(['wg_client_config_id'], ['wg_client_configs.id'], name="fk__wg_nat_rules__wg_client_configs", ondelete='CASCADE'),
                     sa.PrimaryKeyConstraint('id')
                     )
     with op.batch_alter_table('wg_nat_rules', schema=None) as batch_op:

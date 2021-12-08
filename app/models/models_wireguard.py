@@ -24,7 +24,7 @@ class WireguardClientConfig(Base):
     )
     allowed_ips = relationship(
         'WireguardClientSubnet',
-        back_populates='wg_client_config')
+        back_populates='wg_client_config', cascade='all, delete')
     windbox_id = Column(
         Integer,
         ForeignKey(
@@ -33,7 +33,7 @@ class WireguardClientConfig(Base):
     windbox = relationship('Windbox', back_populates='wireguard_configs')
     nat_rules = relationship(
         'WireguardNatRule',
-        back_populates='wg_client_config')
+        back_populates='wg_client_config', cascade='all, delete')
     # server publickey? or rather retrieve directly from vpn server always?
     wg_server_config_id = Column(Integer, ForeignKey(
         "wg_server_configs.id",
