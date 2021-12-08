@@ -29,7 +29,7 @@ class TestSettings(Settings):
     sqlalchemy_database_url: str = os.getenv(
         "TEST_DATABASE_URL",
         #"sqlite:///./config.test.db"
-        "postgresql://postgres:testpassword@127.0.0.1:5432/config-test"
+        "postgresql://postgres:testpassword@test-db:5432/config-test"
     )
 
     # Test feature flags
