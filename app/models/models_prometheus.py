@@ -1,11 +1,10 @@
 import enum
-from sqlalchemy.orm import relationship
 
+from sqlalchemy import Column, Enum, Integer, String
+from sqlalchemy.orm import relationship
 from sqlalchemy.sql.schema import ForeignKey
 
 from app.db.database import Base
-
-from sqlalchemy import Column, Integer, Enum, String
 
 
 class MetricsTypes(enum.Enum):
@@ -20,5 +19,9 @@ class PrometheusTargetConfig(Base):
     id = Column(Integer, primary_key=True, index=True)
     metrics_type = Column(Enum(MetricsTypes), nullable=False)
     metrics_endpoint = Column(String)
-    windbox_id = Column(Integer, ForeignKey("windboxes.id",name="fk__prometheus_target_config__windboxes"))
+    windbox_id = Column(
+        Integer,
+        ForeignKey(
+            "windboxes.id",
+            name="fk__prometheus_target_config__windboxes"))
     windbox = relationship('Windbox', back_populates='prometheus_configs')

@@ -24,7 +24,7 @@ def get_db(
         db.begin()
         yield db
         db.commit()
-    except:
+    except BaseException:
         db.rollback()
     finally:
         db.close()
