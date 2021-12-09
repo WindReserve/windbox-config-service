@@ -46,26 +46,27 @@ class BaseTestEndpoint():
 
         return _create
 
-    def test__create(self, client, db):
-        response = client.post(f"{self.endpoint}/", json=self.create_data)
+    def test__create(self, client, db, test_input, expected):
+        response = client.post(f"{self.endpoint}/", json=test_input)
 
-        assert response.status_code == 200
+        assert response.status_code == expected["http"]
         data = response.json()
 
-        for key in self.create_data.keys():
-            assert data[key] == self.create_data[key]
+        if expected["http"] == 200:
+            for key in self.create_data.keys():
+                assert data[key] == self.create_data[key]
 
-        assert "id" in data
-        obj_id = data["id"]
+            assert "id" in data
+            obj_id = data["id"]
 
-        db_obj = db.query(
-            self.create_obj_cls).filter(
-            self.create_obj_cls.id == obj_id).first()
+            db_obj = db.query(
+                self.create_obj_cls).filter(
+                self.create_obj_cls.id == obj_id).first()
 
-        for key in self.create_data.keys():
-            assert str(getattr(db_obj, key)) == str(self.create_data[key])
+            for key in self.create_data.keys():
+                assert str(getattr(db_obj, key)) == str(self.create_data[key])
 
-        assert data["id"] == obj_id
+            assert data["id"] == obj_id
 
     def test__list(self, client, create_obj, test_input, expected):
         obj = create_obj(test_input).__next__()

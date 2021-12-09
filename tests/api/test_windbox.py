@@ -7,9 +7,19 @@ class TestWindbox(BaseTestEndpoint):
     update_data = {"hostname": "windbox02.windreserve.de"}
     endpoint = "/windbox"
     create_obj_cls = Windbox
-    init_data = [
-        (Windbox, windbox.initial_entries[0])
-    ]
+    @pytest.mark.parametrize(
+        "test_input,expected",
+        [
+            ({"hostname": "windbox01.windreserve.de"}, {
+                "http": 200
+            }),
+            ({"hostnme": "windbox01.windreserve.de"}, {
+                "http": 422
+            })
+        ]
+    )
+    def test__create(self, client, db, test_input, expected):
+        return super().test__create(client, db, test_input, expected)
 
     @pytest.mark.parametrize(
         "test_input,expected",
