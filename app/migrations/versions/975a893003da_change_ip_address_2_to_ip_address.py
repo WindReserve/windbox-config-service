@@ -9,7 +9,6 @@ import sqlalchemy as sa
 import sqlalchemy_utils  # noqa: F401
 from alembic import op
 from sqlalchemy.dialects import postgresql
-from sqlalchemy.sql.schema import CheckConstraint
 
 # revision identifiers, used by Alembic.
 revision = '975a893003da'
@@ -30,7 +29,7 @@ def upgrade():
     op.create_check_constraint(
         "ck__wireguard_client_config_ip_address",
         'wg_client_configs',
-        r"ip_address::text ~ '^(10\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){3})|(172\.(1[6-9]|2\d|3[01])\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){2})|(192\.168\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){2})$'"
+        r"ip_address::text ~ '^(10\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){3})|(172\.(1[6-9]|2\d|3[01])\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){2})|(192\.168\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){2})$'"  # noqa E501
     )
     # ### end Alembic commands ###
 

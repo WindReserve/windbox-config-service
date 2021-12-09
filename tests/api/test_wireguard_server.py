@@ -66,7 +66,8 @@ class TestWireguardServer(BaseTestEndpoint):
             initial_data,
             test_input,
             expected):
-        return super().test__read(client, create_obj, initial_data, test_input, expected)
+        return super().test__read(
+            client, create_obj, initial_data, test_input, expected)
 
     @pytest.mark.parametrize(
         "initial_data,test_input,expected",
@@ -156,4 +157,5 @@ class TestWireguardServer(BaseTestEndpoint):
             initial_data,
             test_input,
             expected):
-        return super().test__delete(client, create_obj, initial_data, test_input, expected)
+        return super().test__delete(
+            client, create_obj, initial_data, test_input, expected)

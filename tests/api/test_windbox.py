@@ -2,7 +2,6 @@ import pytest
 
 from app.models.models_windbox import Windbox
 from tests.api.endpoint import BaseTestEndpoint
-from tests.data import windbox
 
 
 class TestWindbox(BaseTestEndpoint):
@@ -56,24 +55,28 @@ class TestWindbox(BaseTestEndpoint):
             initial_data,
             test_input,
             expected):
-        return super().test__read(client, create_obj, initial_data, test_input, expected)
+        return super().test__read(
+            client, create_obj, initial_data, test_input, expected)
 
     @pytest.mark.parametrize(
         "initial_data,test_input,expected",
         [
             (
                 {"hostname": "windbox01.windreserve.de"},
-                {"id": 1, "update_data": {"hostname": "windbox02.windreserve.de"}},
+                {"id": 1, "update_data": {
+                    "hostname": "windbox02.windreserve.de"}},
                 200
             ),
             (
                 {"hostname": "windbox01.windreserve.de"},
-                {"id": 1, "update_data": {"hostnme": "windbox02.windreserve.de"}},
+                {"id": 1, "update_data": {
+                    "hostnme": "windbox02.windreserve.de"}},
                 422
             ),
             (
                 {"hostname": "windbox01.windreserve.de"},
-                {"id": 2, "update_data": {"hostname": "windbox02.windreserve.de"}},
+                {"id": 2, "update_data": {
+                    "hostname": "windbox02.windreserve.de"}},
                 404
             )
         ]
@@ -116,4 +119,5 @@ class TestWindbox(BaseTestEndpoint):
             initial_data,
             test_input,
             expected):
-        return super().test__delete(client, create_obj, initial_data, test_input, expected)
+        return super().test__delete(
+            client, create_obj, initial_data, test_input, expected)

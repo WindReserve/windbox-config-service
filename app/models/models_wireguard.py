@@ -2,7 +2,7 @@ from sqlalchemy import Column, Integer, String
 from sqlalchemy.dialects.postgresql import INET
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql.schema import CheckConstraint, ForeignKey
-from sqlalchemy_utils import IPAddressType, ScalarListType, force_auto_coercion
+from sqlalchemy_utils import IPAddressType, force_auto_coercion
 
 from app.db.database import Base
 from app.schemas.types import IPNetworkType
@@ -17,7 +17,7 @@ class WireguardClientConfig(Base):
     ip_address = Column(
         INET,
         CheckConstraint(
-            r"ip_address::text ~ '^(10\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){3})|(172\.(1[6-9]|2\d|3[01])\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){2})|(192\.168\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){2})$'",
+            r"ip_address::text ~ '^(10\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){3})|(172\.(1[6-9]|2\d|3[01])\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){2})|(192\.168\.(25[0-5]\.|2[0-4]\d\.|[01]?\d{0,2}\.?){2})$'",  # noqa E501
             name="ck__wireguard_client_config_ip_address"),
         nullable=False,
         default='10.0.0.0',

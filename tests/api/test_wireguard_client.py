@@ -82,7 +82,8 @@ class TestWireguardClient(BaseTestEndpoint):
             initial_data,
             test_input,
             expected):
-        return super().test__read(client, create_obj, initial_data, test_input, expected)
+        return super().test__read(
+            client, create_obj, initial_data, test_input, expected)
 
     @pytest.mark.skip(reason="Test not yet updated")
     @pytest.mark.parametrize(
@@ -90,17 +91,20 @@ class TestWireguardClient(BaseTestEndpoint):
         [
             (
                 {"hostname": "windbox01.windreserve.de"},
-                {"id": 1, "update_data": {"hostname": "windbox02.windreserve.de"}},
+                {"id": 1, "update_data": {
+                    "hostname": "windbox02.windreserve.de"}},
                 200
             ),
             (
                 {"hostname": "windbox01.windreserve.de"},
-                {"id": 1, "update_data": {"hostnme": "windbox02.windreserve.de"}},
+                {"id": 1, "update_data": {
+                    "hostnme": "windbox02.windreserve.de"}},
                 422
             ),
             (
                 {"hostname": "windbox01.windreserve.de"},
-                {"id": 2, "update_data": {"hostname": "windbox02.windreserve.de"}},
+                {"id": 2, "update_data": {
+                    "hostname": "windbox02.windreserve.de"}},
                 404
             )
         ]
@@ -151,7 +155,8 @@ class TestWireguardClient(BaseTestEndpoint):
             initial_data,
             test_input,
             expected):
-        return super().test__delete(client, create_obj, initial_data, test_input, expected)
+        return super().test__delete(
+            client, create_obj, initial_data, test_input, expected)
 
 
 # class TestWireguardNatRule(BaseTestEndpoint):

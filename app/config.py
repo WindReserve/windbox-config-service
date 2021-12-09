@@ -1,4 +1,3 @@
-import os
 from typing import Any
 
 from pydantic import BaseSettings
@@ -8,7 +7,8 @@ class Settings(BaseSettings):
     app_name: str = "Windbox Config API"
     admin_email: str = "admin@example.com"
     items_per_user: int = 50
-    sqlalchemy_database_url: str = "postgresql://user:password@127.0.0.1:5432/db"
+    sqlalchemy_database_url: str = \
+        "postgresql://user:password@127.0.0.1:5432/db"
     environment: str = "DEVELOPMENT"
 
     # feature flags
@@ -23,7 +23,8 @@ settings = Settings()
 
 class DevSettings(Settings):
     # Development environment
-    sqlalchemy_database_url = "postgresql://postgres:testpassword@127.0.0.1:5432/config"
+    sqlalchemy_database_url = \
+        "postgresql://postgres:testpassword@127.0.0.1:5432/config"
 
     def __call__(self, *args: Any, **kwds: Any) -> Any:
         return super().__call__(*args, **kwds)
@@ -31,7 +32,8 @@ class DevSettings(Settings):
 
 class TestSettings(Settings):
     # Test DB
-    sqlalchemy_database_url = "postgresql://postgres:testpassword@127.0.0.1:5432/config-test"
+    sqlalchemy_database_url = \
+        "postgresql://postgres:testpassword@127.0.0.1:5432/config-test"
 
     # Test feature flags
     flag_is_enabled: bool = True
