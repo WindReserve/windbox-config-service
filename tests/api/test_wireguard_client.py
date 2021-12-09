@@ -1,6 +1,6 @@
 import pytest
-
-from app.models.models_wireguard import WireguardClientConfig, WireguardNatRule
+from app.models.models_windbox import Windbox
+from app.models.models_wireguard import WireguardClientConfig, WireguardNatRule, WireguardServerConfig
 from tests.api.endpoint import BaseTestEndpoint
 from tests.data import windbox, wireguard_client
 
