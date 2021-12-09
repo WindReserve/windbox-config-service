@@ -32,3 +32,14 @@ class TestWindbox(BaseTestEndpoint):
     )
     def test__list(self, client, create_obj, test_input, expected):
         return super().test__list(client, create_obj, test_input, expected)
+
+    @pytest.mark.parametrize(
+        "test_input,expected",
+        [
+            ({"hostname": "windbox01.windreserve.de"}, {
+                "http": 200,
+            })
+        ]
+    )
+    def test__read(self, client, create_obj, test_input, expected):
+        return super().test__read(client, create_obj, test_input, expected)

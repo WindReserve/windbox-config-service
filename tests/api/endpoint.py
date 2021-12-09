@@ -81,15 +81,17 @@ class BaseTestEndpoint():
         for key in self.create_obj_cls.__table__.columns.keys():
             assert str(data[expected["len"]-1][key]) == str(getattr(obj, key))
 
-    def test__read(self, client, create_obj):
-        response = client.get(f"{self.endpoint}/{create_obj.id}")
-        assert response.status_code == 200
+    def test__read(self, client, create_obj, test_input, expected):
+        obj = create_obj(test_input).__next__()
+        response = client.get(f"{self.endpoint}/{obj.id}")
+        assert response.status_code == expected["http"]
 
-        data = response.json()
+        if expected["http"] == 200:
+            data = response.json()
 
-        # TODO: use same fixture as in test__list
-        for key in self.create_obj_cls.__table__.columns.keys():
-            assert str(data[key]) == str(getattr(create_obj, key))
+            # TODO: use same fixture as in test__list
+            for key in self.create_obj_cls.__table__.columns.keys():
+                assert str(data[key]) == str(getattr(obj, key))
 
     def test__update(self, client, db, create_obj):
         response = client.put(
