@@ -4,6 +4,7 @@ from app.models.models_wireguard import WireguardClientConfig, WireguardNatRule,
 from tests.api.endpoint import BaseTestEndpoint
 from tests.data import windbox, wireguard_client
 
+
 class TestWireguardClient(BaseTestEndpoint):
     create_data = {
         "ip_address": "10.11.12.13",
