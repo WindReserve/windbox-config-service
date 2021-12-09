@@ -31,6 +31,21 @@ class TestWireguardClient(BaseTestEndpoint):
     ]
 
 
+    @pytest.mark.parametrize(
+        "test_input,expected",
+        [
+            ({
+                "ip_address": "10.11.12.13",
+                "windbox_id": 1,
+                "wg_server_config_id": 1
+            }, {
+                "http": 200,
+                "len": 1
+            })
+        ]
+    )
+    def test__list(self, client, create_obj, test_input, expected):
+        return super().test__list(client, create_obj, test_input, expected)
 
     @pytest.mark.parametrize(
         "initial_data,test_input,expected",
