@@ -44,7 +44,7 @@ class TestWireguardClient(BaseTestEndpoint):
             }, {
                 "http": 200
             }),
-            ({"hostnme": "windbox01.windreserve.de"}, {
+            ({"ip_address": "10.11.12.13"}, {
                 "http": 422
             })
         ]
