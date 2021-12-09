@@ -32,6 +32,29 @@ class TestWireguardClient(BaseTestEndpoint):
 
 
 
+    @pytest.mark.parametrize(
+        "initial_data,test_input,expected",
+        [
+            ({
+                "ip_address": "10.11.12.13",
+                "windbox_id": 1,
+                "wg_server_config_id": 1
+            }, 1, {
+                "http": 200,
+            }),
+            ({
+                "ip_address": "10.11.12.13",
+                "windbox_id": 1,
+                "wg_server_config_id": 1
+            }, 2, {
+                "http": 404,
+            })
+        ]
+    )
+    def test__read(self, client, create_obj, initial_data, test_input, expected):
+        return super().test__read(client, create_obj, initial_data, test_input, expected)
+
+
 # class TestWireguardNatRule(BaseTestEndpoint):
 #     create_data = {
 #       "source_address": "192.168.178.2/32",
