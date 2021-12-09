@@ -1,6 +1,6 @@
 
 
-from typing import Any, Dict
+from typing import Any, Dict, Tuple, List
 
 import pytest
 from fastapi.testclient import TestClient
@@ -15,6 +15,7 @@ class BaseTestEndpoint():
     create_obj_cls: Any
     create_data: Dict
     update_data: Dict
+    init_data: List[Tuple[Any, Dict]]
     endpoint: str
 
     @pytest.fixture
@@ -24,12 +25,19 @@ class BaseTestEndpoint():
 
     @pytest.fixture
     def create_obj(self, db):
+
+        instances = [d[0](**d[1]) for d in self.init_data]
+
         obj = self.create_obj_cls(
             **self.create_data
         )
+
+        instances.append(obj)
+
         db.begin()
-        db.add(obj)
+        db.add_all(instances)
         db.commit()
+
         yield obj
         db.rollback()
 
@@ -60,11 +68,11 @@ class BaseTestEndpoint():
         assert response.status_code == 200
 
         data = response.json()
-        assert len(data) == 1
+        assert len(data) == 2
 
         # TODO: create fixture to compare data to create_obj
         for key in self.create_obj_cls.__table__.columns.keys():
-            assert str(data[0][key]) == str(getattr(create_obj, key))
+            assert str(data[1][key]) == str(getattr(create_obj, key))
 
     def test__read(self, client, create_obj):
         response = client.get(f"{self.endpoint}/{create_obj.id}")
@@ -116,4 +124,4 @@ class BaseTestEndpoint():
         response = client.get(self.endpoint)
         assert response.status_code == 200
         data = response.json()
-        assert len(data) == 0
+        assert len(data) == 1
