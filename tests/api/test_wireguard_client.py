@@ -1,6 +1,9 @@
 import pytest
+
 from app.models.models_windbox import Windbox
-from app.models.models_wireguard import WireguardClientConfig, WireguardNatRule, WireguardServerConfig
+from app.models.models_wireguard import (WireguardClientConfig,
+                                         WireguardNatRule,
+                                         WireguardServerConfig)
 from tests.api.endpoint import BaseTestEndpoint
 from tests.data import windbox, wireguard_client
 
@@ -72,7 +75,13 @@ class TestWireguardClient(BaseTestEndpoint):
             })
         ]
     )
-    def test__read(self, client, create_obj, initial_data, test_input, expected):
+    def test__read(
+            self,
+            client,
+            create_obj,
+            initial_data,
+            test_input,
+            expected):
         return super().test__read(client, create_obj, initial_data, test_input, expected)
 
     @pytest.mark.skip(reason="Test not yet updated")
@@ -96,8 +105,21 @@ class TestWireguardClient(BaseTestEndpoint):
             )
         ]
     )
-    def test__update(self, client, db, create_obj, initial_data, test_input, expected):
-        return super().test__update(client, db, create_obj, initial_data, test_input, expected)
+    def test__update(
+            self,
+            client,
+            db,
+            create_obj,
+            initial_data,
+            test_input,
+            expected):
+        return super().test__update(
+            client,
+            db,
+            create_obj,
+            initial_data,
+            test_input,
+            expected)
 
     @pytest.mark.parametrize(
         "initial_data,test_input,expected",
@@ -122,7 +144,13 @@ class TestWireguardClient(BaseTestEndpoint):
             ),
         ]
     )
-    def test__delete(self, client, create_obj, initial_data, test_input, expected):
+    def test__delete(
+            self,
+            client,
+            create_obj,
+            initial_data,
+            test_input,
+            expected):
         return super().test__delete(client, create_obj, initial_data, test_input, expected)
 
 

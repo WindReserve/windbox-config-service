@@ -1,6 +1,6 @@
 
 
-from typing import Any, Dict, Tuple, List
+from typing import Any, Dict, List, Tuple
 
 import pytest
 from fastapi.testclient import TestClient
@@ -84,9 +84,16 @@ class BaseTestEndpoint():
 
         # TODO: create fixture to compare data to create_obj
         for key in self.create_obj_cls.__table__.columns.keys():
-            assert str(data[expected["len"]-1][key]) == str(getattr(obj, key))
+            assert str(data[expected["len"] - 1][key]
+                       ) == str(getattr(obj, key))
 
-    def test__read(self, client, create_obj, initial_data, test_input, expected):
+    def test__read(
+            self,
+            client,
+            create_obj,
+            initial_data,
+            test_input,
+            expected):
         obj = create_obj(initial_data).__next__()
         response = client.get(f"{self.endpoint}/{test_input}")
         assert response.status_code == expected["http"]
@@ -98,7 +105,14 @@ class BaseTestEndpoint():
             for key in self.create_obj_cls.__table__.columns.keys():
                 assert str(data[key]) == str(getattr(obj, key))
 
-    def test__update(self, client, db, create_obj, initial_data, test_input, expected):
+    def test__update(
+            self,
+            client,
+            db,
+            create_obj,
+            initial_data,
+            test_input,
+            expected):
         obj = create_obj(initial_data).__next__()
         response = client.put(
             f"{self.endpoint}/{test_input['id']}",
@@ -129,7 +143,13 @@ class BaseTestEndpoint():
                 # assert str(getattr(db_obj, key)) == str(test_input[key])
                 assert data[key] == test_input["update_data"][key]
 
-    def test__delete(self, client, create_obj, initial_data, test_input, expected):
+    def test__delete(
+            self,
+            client,
+            create_obj,
+            initial_data,
+            test_input,
+            expected):
         obj_id = create_obj(initial_data).__next__().id
         response = client.delete(f"{self.endpoint}/{test_input['id']}")
         assert response.status_code == expected

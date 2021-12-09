@@ -41,13 +41,28 @@ def upgrade():
         'wg_client_subnets',
         ['id'],
         unique=False)
-    op.create_table('wp_subnet_clients',
-                    sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
-                    sa.Column('name', sa.String(length=50), nullable=True),
-                    sa.Column('wg_client_subnet_id', sa.Integer(), nullable=True),
-                    sa.ForeignKeyConstraint(['wg_client_subnet_id'], ['wg_client_subnets.id'], name="fk__wg_subnet_clients__wg_client_subnets", ondelete='CASCADE'),
-                    sa.PrimaryKeyConstraint('id')
-                    )
+    op.create_table(
+        'wp_subnet_clients',
+        sa.Column(
+            'id',
+            sa.Integer(),
+            autoincrement=True,
+            nullable=False),
+        sa.Column(
+            'name',
+            sa.String(
+                length=50),
+            nullable=True),
+        sa.Column(
+            'wg_client_subnet_id',
+            sa.Integer(),
+            nullable=True),
+        sa.ForeignKeyConstraint(
+            ['wg_client_subnet_id'],
+            ['wg_client_subnets.id'],
+            name="fk__wg_subnet_clients__wg_client_subnets",
+            ondelete='CASCADE'),
+        sa.PrimaryKeyConstraint('id'))
     op.create_index(
         op.f('ix_wp_subnet_clients_id'),
         'wp_subnet_clients',

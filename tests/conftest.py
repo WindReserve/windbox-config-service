@@ -53,8 +53,8 @@ def db() -> Generator[Session, None, None]:
     # This appends CASCADE to the drop table statement for postgres
     # Postgres throws an dependent object error otherwise when
     # setting up the tests
-    from sqlalchemy.schema import DropTable
     from sqlalchemy.ext.compiler import compiles
+    from sqlalchemy.schema import DropTable
 
     @compiles(DropTable, "postgresql")
     def _compile_drop_table(element, compiler, **kwargs):

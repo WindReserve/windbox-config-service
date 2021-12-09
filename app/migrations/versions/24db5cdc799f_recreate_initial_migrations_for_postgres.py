@@ -89,14 +89,32 @@ def upgrade():
             ['id'],
             unique=False)
 
-    op.create_table('wg_nat_rules',
-                    sa.Column('id', sa.Integer(), nullable=False),
-                    sa.Column('source_address', app.schemas.types.IPNetworkType(length=50), nullable=True),
-                    sa.Column('destination_address', app.schemas.types.IPNetworkType(length=50), nullable=True),
-                    sa.Column('wg_client_config_id', sa.Integer(), nullable=True),
-                    sa.ForeignKeyConstraint(['wg_client_config_id'], ['wg_client_configs.id'], name="fk__wg_nat_rules__wg_client_configs", ondelete='CASCADE'),
-                    sa.PrimaryKeyConstraint('id')
-                    )
+    op.create_table(
+        'wg_nat_rules',
+        sa.Column(
+            'id',
+            sa.Integer(),
+            nullable=False),
+        sa.Column(
+            'source_address',
+            app.schemas.types.IPNetworkType(
+                length=50),
+            nullable=True),
+        sa.Column(
+            'destination_address',
+            app.schemas.types.IPNetworkType(
+                length=50),
+            nullable=True),
+        sa.Column(
+            'wg_client_config_id',
+            sa.Integer(),
+            nullable=True),
+        sa.ForeignKeyConstraint(
+            ['wg_client_config_id'],
+            ['wg_client_configs.id'],
+            name="fk__wg_nat_rules__wg_client_configs",
+            ondelete='CASCADE'),
+        sa.PrimaryKeyConstraint('id'))
     with op.batch_alter_table('wg_nat_rules', schema=None) as batch_op:
         batch_op.create_index(
             batch_op.f('ix_wg_nat_rules_id'),
