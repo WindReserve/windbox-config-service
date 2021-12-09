@@ -33,7 +33,9 @@ class TestWireguardClient(BaseTestEndpoint):
     # TODO: fix interal server error 500
     # Seems to happen for db errors
     # --> also fix in endpoint to return sensible errors
-    @pytest.mark.skip
+    @pytest.mark.skip(
+        reason="Test currently throws 500 internal server error, investigating"
+    )
     @pytest.mark.parametrize(
         "test_input,expected",
         [
