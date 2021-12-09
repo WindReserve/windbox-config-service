@@ -31,7 +31,7 @@ class DevSettings(Settings):
 
 class TestSettings(Settings):
     # Test DB
-    sqlalchemy_database_url = "postgresql://postgres:testpassword@test-db:5432/config-test"
+    sqlalchemy_database_url = "postgresql://postgres:testpassword@127.0.0.1:5432/config-test"
 
     # Test feature flags
     flag_is_enabled: bool = True
