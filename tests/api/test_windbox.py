@@ -14,7 +14,10 @@ class TestWindbox(BaseTestEndpoint):
     @pytest.mark.parametrize(
         "test_input,expected",
         [
-            ({"hostname": "windbox01.windreserve.de"}, 200)
+            ({"hostname": "windbox01.windreserve.de"}, {
+                "http": 200,
+                "len": 1
+            })
         ]
     )
     def test__list(self, client, create_obj, test_input, expected):

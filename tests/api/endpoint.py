@@ -71,15 +71,14 @@ class BaseTestEndpoint():
         obj = create_obj(test_input).__next__()
         response = client.get(self.endpoint)
 
-        assert response.status_code == expected
+        assert response.status_code == expected["http"]
 
         data = response.json()
-        # TODO: change back to 1 and remove initial data for windbox
-        assert len(data) == 2
+        assert len(data) == expected["len"]
 
         # TODO: create fixture to compare data to create_obj
         for key in self.create_obj_cls.__table__.columns.keys():
-            assert str(data[1][key]) == str(getattr(obj, key))
+            assert str(data[expected["len"]-1][key]) == str(getattr(obj, key))
 
     def test__read(self, client, create_obj):
         response = client.get(f"{self.endpoint}/{create_obj.id}")
