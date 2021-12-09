@@ -6,24 +6,6 @@ from tests.data import windbox, wireguard_client
 
 
 class TestWireguardClient(BaseTestEndpoint):
-    create_data = {
-        "ip_address": "10.11.12.13",
-        "allowed_ips": [
-            "198.51.100.0/24"
-        ],
-        "nat_rules": [],
-        "windbox_id": 1,
-        "wg_server_config_id": 1
-    }
-    update_data = {
-        "ip_address": "192.168.178.11",
-        "allowed_ips": [
-            "198.51.100.1/32"
-        ],
-        "windbox_id": 2,
-        "nat_rules": [],
-        "wg_server_config_id": 1
-    }
     endpoint = "/wireguard-client"
     create_obj_cls = WireguardClientConfig
     init_data = [
