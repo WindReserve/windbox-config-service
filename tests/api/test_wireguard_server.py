@@ -52,3 +52,22 @@ class TestWireguardServer(BaseTestEndpoint):
     def test__list(self, client, create_obj, test_input, expected):
         return super().test__list(client, create_obj, test_input, expected)
 
+    @pytest.mark.parametrize(
+        "initial_data,test_input,expected",
+        [
+            (
+                {
+                    "organisation_id": 1,
+                    "wireguard_ip": "10.20.15.1",
+                    "wireguard_endpoint": "vpn.example.com:51820"
+                },
+                1,
+                {
+                    "http": 200,
+                }
+            )
+        ]
+    )
+    def test__read(self, client, create_obj, initial_data, test_input, expected):
+        return super().test__read(client, create_obj, initial_data, test_input, expected)
+
