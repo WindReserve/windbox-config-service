@@ -93,34 +93,36 @@ class BaseTestEndpoint():
             for key in self.create_obj_cls.__table__.columns.keys():
                 assert str(data[key]) == str(getattr(obj, key))
 
-    def test__update(self, client, db, create_obj):
+    def test__update(self, client, db, create_obj, initial_data, test_input, expected):
+        obj = create_obj(initial_data).__next__()
         response = client.put(
-            f"{self.endpoint}/{create_obj.id}",
-            json=self.update_data)
+            f"{self.endpoint}/{test_input['id']}",
+            json=test_input["update_data"])
 
-        assert response.status_code == 200
+        assert response.status_code == expected
 
-        data = response.json()
+        if expected == 200:
+            data = response.json()
 
-        assert data["id"] == create_obj.id
+            assert data["id"] == obj.id
 
-        for key in self.update_data.keys():
-            assert data[key] == self.update_data[key]
+            for key in test_input["update_data"].keys():
+                assert data[key] == test_input["update_data"][key]
 
-        # TODO: refactor to check in dn imstead of using GET
-        # db_obj = db.query(self.create_obj_cls).filter(
-        #     self.create_obj_cls.id == create_obj.id).first()
-        response = client.get(f"{self.endpoint}/{create_obj.id}")
+            # TODO: refactor to check in dn imstead of using GET
+            # db_obj = db.query(self.obj_cls).filter(
+            #     self.obj_cls.id == obj.id).first()
+            response = client.get(f"{self.endpoint}/{obj.id}")
 
-        assert response.status_code == 200
+            assert response.status_code == 200
 
-        data = response.json()
+            data = response.json()
 
-        assert data["id"] == create_obj.id
+            assert data["id"] == obj.id
 
-        for key in self.update_data.keys():
-            # assert str(getattr(db_obj, key)) == str(self.update_data[key])
-            assert data[key] == self.update_data[key]
+            for key in test_input["update_data"].keys():
+                # assert str(getattr(db_obj, key)) == str(test_input[key])
+                assert data[key] == test_input["update_data"][key]
 
     def test__delete(self, client, create_obj):
         response = client.delete(f"{self.endpoint}/{create_obj.id}")

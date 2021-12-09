@@ -43,3 +43,26 @@ class TestWindbox(BaseTestEndpoint):
     )
     def test__read(self, client, create_obj, test_input, expected):
         return super().test__read(client, create_obj, test_input, expected)
+
+    @pytest.mark.parametrize(
+        "initial_data,test_input,expected",
+        [
+            (
+                {"hostname": "windbox01.windreserve.de"},
+                {"id": 1, "update_data": {"hostname": "windbox02.windreserve.de"}},
+                200
+            ),
+            (
+                {"hostname": "windbox01.windreserve.de"},
+                {"id": 1, "update_data": {"hostnme": "windbox02.windreserve.de"}},
+                422
+            ),
+            (
+                {"hostname": "windbox01.windreserve.de"},
+                {"id": 2, "update_data": {"hostname": "windbox02.windreserve.de"}},
+                404
+            )
+        ]
+    )
+    def test__update(self, client, db, create_obj, initial_data, test_input, expected):
+        return super().test__update(client, db, create_obj, initial_data, test_input, expected)
