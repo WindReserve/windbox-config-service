@@ -26,20 +26,25 @@ class BaseTestEndpoint():
     @pytest.fixture
     def create_obj(self, db):
 
-        instances = [d[0](**d[1]) for d in self.init_data]
+        def _create(create_data):
+            instances = []
+            if hasattr(self, "init_data"):
+                instances = [d[0](**d[1]) for d in self.init_data]
 
-        obj = self.create_obj_cls(
-            **self.create_data
-        )
+            obj = self.create_obj_cls(
+                **create_data
+            )
 
-        instances.append(obj)
+            instances.append(obj)
 
-        db.begin()
-        db.add_all(instances)
-        db.commit()
+            db.begin()
+            db.add_all(instances)
+            db.commit()
 
-        yield obj
-        db.rollback()
+            yield obj
+            db.rollback()
+
+        return _create
 
     def test__create(self, client, db):
         response = client.post(f"{self.endpoint}/", json=self.create_data)
