@@ -53,8 +53,8 @@ class BaseTestEndpoint():
         data = response.json()
 
         if expected["http"] == 200:
-            for key in self.create_data.keys():
-                assert data[key] == self.create_data[key]
+            for key in test_input.keys():
+                assert data[key] == test_input[key]
 
             assert "id" in data
             obj_id = data["id"]
@@ -63,8 +63,8 @@ class BaseTestEndpoint():
                 self.create_obj_cls).filter(
                 self.create_obj_cls.id == obj_id).first()
 
-            for key in self.create_data.keys():
-                assert str(getattr(db_obj, key)) == str(self.create_data[key])
+            for key in test_input.keys():
+                assert str(getattr(db_obj, key)) == str(test_input[key])
 
             assert data["id"] == obj_id
 
