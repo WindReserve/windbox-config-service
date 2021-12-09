@@ -1,5 +1,5 @@
-from sqlalchemy_utils.types import ip_address
-from app.models.models_wireguard import WireguardServerConfig, WireguardNatRule, WindparkSubnetClient, WireguardClientConfig, WireguardClientSubnet
+"""Test data for the wireguard client endpoint and relations"""
+
 
 initial_entries = [
     {
