@@ -79,7 +79,7 @@ class BaseTestEndpoint():
 
         # TODO: create fixture to compare data to create_obj
         for key in self.create_obj_cls.__table__.columns.keys():
-            assert str(data[1][key]) == str(getattr(create_obj, key))
+            assert str(data[1][key]) == str(getattr(obj, key))
 
     def test__read(self, client, create_obj):
         response = client.get(f"{self.endpoint}/{create_obj.id}")
