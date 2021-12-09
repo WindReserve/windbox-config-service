@@ -33,7 +33,7 @@ class BaseTestEndpoint():
 
         def _create(create_data):
             instances = []
-            if hasattr(self, "init_data"):
+            if self.init_data:
                 instances = [d[0](**d[1]) for d in self.init_data]
 
             obj = self.create_obj_cls(
