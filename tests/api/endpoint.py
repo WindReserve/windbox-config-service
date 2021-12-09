@@ -71,7 +71,7 @@ class BaseTestEndpoint():
         obj = create_obj(test_input).__next__()
         response = client.get(self.endpoint)
 
-        assert response.status_code == 200
+        assert response.status_code == expected
 
         data = response.json()
         assert len(data) == 2
