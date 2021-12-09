@@ -67,7 +67,7 @@ class BaseTestEndpoint():
 
         assert data["id"] == obj_id
 
-    def test__list(self, client, create_obj):
+    def test__list(self, client, create_obj, test_input, expected):
         response = client.get(self.endpoint)
 
         assert response.status_code == 200
