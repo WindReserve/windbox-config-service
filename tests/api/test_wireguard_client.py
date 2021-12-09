@@ -31,6 +31,7 @@ class TestWireguardClient(BaseTestEndpoint):
     ]
 
 
+    @pytest.mark.skip
     @pytest.mark.parametrize(
         "test_input,expected",
         [
