@@ -39,6 +39,24 @@ class TestWireguardClient(BaseTestEndpoint):
                 "windbox_id": 1,
                 "wg_server_config_id": 1
             }, {
+                "http": 200
+            }),
+            ({"hostnme": "windbox01.windreserve.de"}, {
+                "http": 422
+            })
+        ]
+    )
+    def test__create(self, client, db, test_input, expected):
+        return super().test__create(client, db, test_input, expected)
+
+    @pytest.mark.parametrize(
+        "test_input,expected",
+        [
+            ({
+                "ip_address": "10.11.12.13",
+                "windbox_id": 1,
+                "wg_server_config_id": 1
+            }, {
                 "http": 200,
                 "len": 1
             })
