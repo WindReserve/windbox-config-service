@@ -86,9 +86,9 @@ class BaseTestEndpoint():
         for key in self.create_obj_cls.__table__.columns.keys():
             assert str(data[expected["len"]-1][key]) == str(getattr(obj, key))
 
-    def test__read(self, client, create_obj, test_input, expected):
-        obj = create_obj(test_input).__next__()
-        response = client.get(f"{self.endpoint}/{obj.id}")
+    def test__read(self, client, create_obj, initial_data, test_input, expected):
+        obj = create_obj(initial_data).__next__()
+        response = client.get(f"{self.endpoint}/{test_input}")
         assert response.status_code == expected["http"]
 
         if expected["http"] == 200:
