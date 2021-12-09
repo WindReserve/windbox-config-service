@@ -124,15 +124,17 @@ class BaseTestEndpoint():
                 # assert str(getattr(db_obj, key)) == str(test_input[key])
                 assert data[key] == test_input["update_data"][key]
 
-    def test__delete(self, client, create_obj):
-        response = client.delete(f"{self.endpoint}/{create_obj.id}")
-        assert response.status_code == 204
+    def test__delete(self, client, create_obj, initial_data, test_input, expected):
+        obj_id = create_obj(initial_data).__next__().id
+        response = client.delete(f"{self.endpoint}/{test_input['id']}")
+        assert response.status_code == expected
 
-        # TODO: refactor to check in dn imstead of using GET
-        response = client.get(f"{self.endpoint}/{create_obj.id}")
-        assert response.status_code == 404
+        if expected == 204:
+            # TODO: refactor to check in dn imstead of using GET
+            response = client.get(f"{self.endpoint}/{obj_id}")
+            assert response.status_code == 404
 
-        response = client.get(self.endpoint)
-        assert response.status_code == 200
-        data = response.json()
-        assert len(data) == 1
+            response = client.get(self.endpoint)
+            assert response.status_code == 200
+            data = response.json()
+            assert len(data) == 0

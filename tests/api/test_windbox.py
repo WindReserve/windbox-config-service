@@ -66,3 +66,21 @@ class TestWindbox(BaseTestEndpoint):
     )
     def test__update(self, client, db, create_obj, initial_data, test_input, expected):
         return super().test__update(client, db, create_obj, initial_data, test_input, expected)
+    
+    @pytest.mark.parametrize(
+        "initial_data,test_input,expected",
+        [
+            (
+                {"hostname": "windbox01.windreserve.de"},
+                {"id": 1},
+                204
+            ),
+            (
+                {"hostname": "windbox01.windreserve.de"},
+                {"id": 2},
+                404
+            ),
+        ]
+    )
+    def test__delete(self, client, create_obj, initial_data, test_input, expected):
+        return super().test__delete(client, create_obj, initial_data, test_input, expected)
