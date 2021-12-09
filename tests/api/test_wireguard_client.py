@@ -156,6 +156,9 @@ class TestWireguardClient(BaseTestEndpoint):
 #     }
 #     endpoint = "/nat-rule"
 #     create_obj_cls = WireguardNatRule
+    # init_data = [
+    #     (Windbox, windbox.initial_entries[0])
+    # ]
 
 
 class TestWireguardNatRuleNested(BaseTestEndpoint):
