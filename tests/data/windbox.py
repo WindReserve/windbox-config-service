@@ -1,5 +1,2 @@
-from app.models.models_windbox import Windbox
-
-initial_entries = [Windbox(
-    hostname='windbox01.test.com'
-)]
+"""Test data for windbox table"""
+initial_entries = [{"hostname": "test01.windbox.com"}]
