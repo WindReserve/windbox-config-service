@@ -2,7 +2,7 @@ import pytest
 
 from app.models.models_wireguard import WireguardClientConfig, WireguardNatRule
 from tests.api.endpoint import BaseTestEndpoint
-
+from tests.data import windbox, wireguard_client
 
 class TestWireguardClient(BaseTestEndpoint):
     create_data = {
