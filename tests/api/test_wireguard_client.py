@@ -30,7 +30,9 @@ class TestWireguardClient(BaseTestEndpoint):
         (WireguardServerConfig, wireguard_client.initial_entries[0])
     ]
 
-
+    # TODO: fix interal server error 500
+    # Seems to happen for db errors
+    # --> also fix in endpoint to return sensible errors
     @pytest.mark.skip
     @pytest.mark.parametrize(
         "test_input,expected",
