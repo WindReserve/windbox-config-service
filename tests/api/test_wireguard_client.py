@@ -25,6 +25,11 @@ class TestWireguardClient(BaseTestEndpoint):
     }
     endpoint = "/wireguard-client"
     create_obj_cls = WireguardClientConfig
+    init_data = [
+        (Windbox, windbox.initial_entries[0]),
+        (WireguardServerConfig, wireguard_client.initial_entries[0])
+    ]
+
 
 
 # class TestWireguardNatRule(BaseTestEndpoint):
