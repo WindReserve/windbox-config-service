@@ -74,6 +74,7 @@ class BaseTestEndpoint():
         assert response.status_code == expected
 
         data = response.json()
+        # TODO: change back to 1 and remove initial data for windbox
         assert len(data) == 2
 
         # TODO: create fixture to compare data to create_obj
