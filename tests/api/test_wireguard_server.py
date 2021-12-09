@@ -1,5 +1,6 @@
 from app.models.models_wireguard import WireguardServerConfig
 from tests.api.endpoint import BaseTestEndpoint
+import pytest
 
 
 class TestWireguardServer(BaseTestEndpoint):
@@ -116,3 +117,28 @@ class TestWireguardServer(BaseTestEndpoint):
     def test__update(self, client, db, create_obj, initial_data, test_input, expected):
         return super().test__update(client, db, create_obj, initial_data, test_input, expected)
 
+    @pytest.mark.parametrize(
+        "initial_data,test_input,expected",
+        [
+            (
+                {
+                    "organisation_id": 1,
+                    "wireguard_ip": "10.20.15.1",
+                    "wireguard_endpoint": "vpn.example.com:51820"
+                },
+                {"id": 1},
+                204
+            ),
+            (
+                {
+                    "organisation_id": 1,
+                    "wireguard_ip": "10.20.15.1",
+                    "wireguard_endpoint": "vpn.example.com:51820"
+                },
+                {"id": 2},
+                404
+            ),
+        ]
+    )
+    def test__delete(self, client, create_obj, initial_data, test_input, expected):
+        return super().test__delete(client, create_obj, initial_data, test_input, expected)
