@@ -11,7 +11,12 @@ from app.main import app as fa_app
 
 @pytest.mark.usefixtures("get_settings_override", "db")
 class BaseTestEndpoint():
+    """
+    Base test class for regular CRUD API endpoint
 
+    Arguments:
+    create_obj_cls -- Pydantic model of the endpoint to be tested
+    """
     create_obj_cls: Any
     create_data: Dict
     update_data: Dict
