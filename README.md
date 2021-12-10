@@ -1,5 +1,7 @@
 # windbox-config-service <!-- omit in TOC -->
 
+[![Build Status](https://jenkins.windreserve.de/buildStatus/icon?job=windbox-config-service%2Fdevelop)](https://jenkins.windreserve.de/job/windbox-config-service/job/develop/)
+
 This is the config-service for the [WindBox](https://github.com/WindReserve/WindBox) backend. It provides as RESTful HTTP API for creating, reading, updating and deleting configuration for the windbox hardware. This configuration currently includes the WireGuard VPN, which is used to create a private network between all the windboxes. In the future, this API will serve for all of the configuration needed by the WindBox.
 
 ## Contents <!-- omit in TOC -->
