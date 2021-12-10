@@ -15,7 +15,7 @@ class Windbox(Base):
     hostname = Column(String)
     wireguard_configs = relationship(
         'WireguardClientConfig',
-        back_populates='windbox')
+        back_populates='windbox', cascade='all, delete')
     # windpark
     # company
     # turbine

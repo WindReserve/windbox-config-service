@@ -4,13 +4,16 @@ from typing import Generator
 from fastapi.param_functions import Depends
 from sqlalchemy.orm.session import Session
 
-from app.config import Settings
+from app.config import DevSettings, Settings
 from app.db.session import get_db_session
 
 
 @lru_cache()
 def get_settings() -> Settings:
-    return Settings()
+    settings = Settings()
+    if settings.environment == 'DEVELOPMENT':
+        settings = DevSettings()
+    return settings
 
 
 def get_db(
@@ -21,7 +24,7 @@ def get_db(
         db.begin()
         yield db
         db.commit()
-    except:
+    except BaseException:
         db.rollback()
     finally:
         db.close()

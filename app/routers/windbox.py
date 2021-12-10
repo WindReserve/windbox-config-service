@@ -48,10 +48,15 @@ async def update_windbox(
     db: Session = Depends(get_db)
 ) -> Windbox:
     current_windbox = crud_windbox.windbox.get(db, id)
+    if not current_windbox:
+        raise HTTPException(404)
     return crud_windbox.windbox.update(
         db, db_obj=current_windbox, obj_in=windbox)
 
 
 @router.delete("/{id}", response_model=None, status_code=HTTPStatus.NO_CONTENT)
 async def delete_windbox(id: int, db: Session = Depends(get_db)):
+    windbox = crud_windbox.windbox.get(db, id=id)
+    if not windbox:
+        raise HTTPException(404)
     return crud_windbox.windbox.remove(db=db, id=id)
