@@ -4,6 +4,7 @@ from functools import lru_cache
 from typing import Generator
 
 from fastapi import Depends
+from fastapi.security import OAuth2PasswordBearer
 from pika import BasicProperties, BlockingConnection, ConnectionParameters
 from pika.adapters.blocking_connection import BlockingChannel
 from sqlalchemy.orm.session import Session
@@ -75,3 +76,11 @@ def publish_message(
         "Published message to route %s for config id %s",
         config_type,
         message["config_id"])
+
+
+# def get_oauth2_scheme(settings: Settings = Depends(get_settings)):
+#     oauth2_scheme = OAuth2PasswordBearer(tokenUrl=settings.oauth_token_url)
+#     return oauth2_scheme()
+
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl='token')
