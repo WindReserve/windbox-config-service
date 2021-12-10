@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     rabbitmq_exchange: str = 'config-changes'
 
     environment: str = "DEVELOPMENT"
+    auth_url = "http://127.0.0.1:8001/user"
 
     # feature flags
     flag_api_endpoint_wireguard = True
