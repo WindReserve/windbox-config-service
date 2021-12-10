@@ -98,7 +98,7 @@ class OAuth2Scheme(OAuth2PasswordBearer):
 
 
 def get_current_user(
-    token: str = Depends(OAuth2Scheme),
+    token: str = Depends(oauth2_scheme),
     settings: Settings = Depends(get_settings)
 ):
     response = requests.get(
