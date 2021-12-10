@@ -101,7 +101,10 @@ def get_current_user(
     token: str = Depends(OAuth2Scheme),
     settings: Settings = Depends(get_settings)
 ):
-    response = requests.get(f"{settings.auth_url}/me")
+    response = requests.get(
+        f"{settings.auth_url}/me",
+        headers={"Authorization": f"Bearer {token}"}
+        )
     if response.status_code == 200:
         current_user = response.json()
         return current_user
