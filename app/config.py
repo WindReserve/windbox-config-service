@@ -9,6 +9,10 @@ class Settings(BaseSettings):
     items_per_user: int = 50
     sqlalchemy_database_url: str = \
         "postgresql://user:password@127.0.0.1:5432/db"
+      
+    rabbitmq_host: str = 'localhost'
+    rabbitmq_exchange: str = 'config-changes'
+
     environment: str = "DEVELOPMENT"
 
     # feature flags

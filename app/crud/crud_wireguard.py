@@ -1,6 +1,8 @@
 # from sqlalchemy.orm import Session
 
-from app.crud.base import CRUDBase
+from typing import Type
+
+from app.crud.base import CRUDBase, ModelType
 from app.models.models_wireguard import (WireguardClientConfig,
                                          WireguardNatRule,
                                          WireguardServerConfig)
@@ -20,7 +22,10 @@ class CRUDWireguardClientConfig(
             WireguardClientConfigCreate,
             WireguardClientConfigUpdate
         ]):
-    pass
+    def __init__(self, model: Type[ModelType]):
+        super().__init__(model)
+        self.publish_message_on_update = True
+        self.message_config_id = 'id'
 
 
 wireguard_client_config = CRUDWireguardClientConfig(WireguardClientConfig)
@@ -32,7 +37,10 @@ class CRUDWireguardNatRule(
             WireguardNatRuleCreate,
             WireguardNatRuleUpdate
         ]):
-    pass
+    def __init__(self, model: Type[ModelType]):
+        super().__init__(model)
+        self.publish_message_on_update = True
+        self.message_config_id = 'wg_client_config_id'
 
 
 wireguard_nat_rule = CRUDWireguardNatRule(WireguardNatRule)
@@ -44,6 +52,10 @@ class CRUDWireguardServerConfig(
             WireguardServerConfigCreate,
             WireguardServerConfigUpdate
         ]):
+    # def __init__(self, model: Type[ModelType]):
+    #     super().__init__(model)
+    #     self.publish_message_on_update = True
+    #     self.message_config_id = 'wg_client_config_id'
     pass
 
 

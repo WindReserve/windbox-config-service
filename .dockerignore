@@ -1,0 +1,10 @@
+*.db
+.github/
+.pytest_cache
+__pycache__
+.vscode/
+venv
+README.md
+schema.sql
+.git
+,gitignore

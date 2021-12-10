@@ -1,7 +1,11 @@
+import json
+import logging
 from functools import lru_cache
 from typing import Generator
 
-from fastapi.param_functions import Depends
+from fastapi import Depends
+from pika import BasicProperties, BlockingConnection, ConnectionParameters
+from pika.adapters.blocking_connection import BlockingChannel
 from sqlalchemy.orm.session import Session
 
 from app.config import DevSettings, Settings
@@ -28,3 +32,46 @@ def get_db(
         db.rollback()
     finally:
         db.close()
+
+
+def get_message_broker(
+    rabbitmq_host: str
+):
+    try:
+        connection: BlockingConnection = BlockingConnection(
+            ConnectionParameters(host=rabbitmq_host)
+        )
+        channel = connection.channel()
+        channel.exchange_declare(
+            exchange='config-changes',
+            exchange_type='fanout',
+            durable=True
+        )
+        yield channel
+    finally:
+        connection.close()
+
+
+def publish_message(
+    message: dict,
+    config_type: str = 'wireguard',
+):
+    logger = logging.getLogger('fastapi')
+    settings = get_settings()
+    channel = get_message_broker(settings.rabbitmq_host)
+
+    properties = BasicProperties(
+        content_type='application/json',
+        type=f'config.{config_type}'
+    )
+    channel.__next__().basic_publish(
+        exchange=settings.rabbitmq_exchange,
+        routing_key=config_type,
+        body=json.dumps(message),
+        properties=properties
+    )
+    # TODO: refactor to integrate with fastapi logger
+    logger.warning(
+        "Published message to route %s for config id %s",
+        config_type,
+        message["config_id"])
