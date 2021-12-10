@@ -13,7 +13,7 @@ pipeline {
         }
         stage('Test') {
             steps {
-                sh label: 'Create Docker Test Network', script: 'docker network create test-net || echo "Network test-net already exists'
+                sh label: 'Create Docker Test Network', script: 'docker network create test-net || echo "Network test-net already exists"'
                 sh label: 'Start Test DB Container', script: 'docker run -d -p 5432:5432 --net test-net -h test-db -e POSTGRES_PASSWORD=testpassword -e POSTGRES_DB=config-test --name test-db postgres'
                 sh label: 'Building Testing Docker Image', script: 'docker build . -t config-service:test --target test-env'
                 sh label: 'Create result and coverage files', script: 'touch tests/results.xml tests/coverage.xml'
