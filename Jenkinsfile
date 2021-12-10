@@ -14,7 +14,7 @@ pipeline {
         stage('Test') {
             steps {
                 sh label: 'Create Docker Test Network', script: "docker network create test-net-$COMMIT_ID-$BUILD_NUMBER"
-                sh label: 'Start Test DB Container', script: "docker run -d -p 5432:5432 --net test-net-$COMMIT_ID-$BUILD_NUMBER -h test-db-$COMMIT_ID-$BUILD_NUMBER -e POSTGRES_PASSWORD=testpassword -e POSTGRES_DB=config-test --name test-db-$COMMIT_ID-$BUILD_NUMBER postgres"
+                sh label: 'Start Test DB Container', script: "docker run -d --net test-net-$COMMIT_ID-$BUILD_NUMBER -h test-db-$COMMIT_ID-$BUILD_NUMBER -e POSTGRES_PASSWORD=testpassword -e POSTGRES_DB=config-test --name test-db-$COMMIT_ID-$BUILD_NUMBER postgres"
                 sh label: 'Building Testing Docker Image', script: "docker build . -t config-service:test-$COMMIT_ID-$BUILD_NUMBER --target test-env"
                 sh label: 'Create result and coverage files', script: "touch tests/results.xml tests/coverage.xml"
                 sh label: 'Run tests in Docker image', script: "docker run --rm --net test-net-$COMMIT_ID-$BUILD_NUMBER -v ./tests/results.xml:/config-service/tests/results.xml -v ./tests/coverage.xml:/config-service/tests/coverage.xml -e DATABASE_HOST='test-db-$COMMIT_ID-$BUILD_NUMBER' -e DATABASE_PORT=5432 -e SQLALCHEMY_DATABASE_URL='postgresql://postgres:testpassword@test-db-$COMMIT_ID-$BUILD_NUMBER:5432/config-test' config-service:test-$COMMIT_ID-$BUILD_NUMBER"
