@@ -1,9 +1,10 @@
 import json
 import logging
+import requests
 from functools import lru_cache
-from typing import Generator
+from typing import Generator, Optional, Dict
 
-from fastapi import Depends
+from fastapi import Depends, HTTPException, status, Request
 from fastapi.security import OAuth2PasswordBearer
 from pika import BasicProperties, BlockingConnection, ConnectionParameters
 from pika.adapters.blocking_connection import BlockingChannel
@@ -78,6 +79,8 @@ def publish_message(
         message["config_id"])
 
 
+# TODO: define oauth2_scheme as dependency with get_settings
+# This is needed to enable setting token url in settings
 # def get_oauth2_scheme(settings: Settings = Depends(get_settings)):
 #     oauth2_scheme = OAuth2PasswordBearer(tokenUrl=settings.oauth_token_url)
 #     return oauth2_scheme()
@@ -94,3 +97,17 @@ class OAuth2Scheme(OAuth2PasswordBearer):
         return await super().__call__(request)
 
 
+def get_current_user(
+    token: str = Depends(OAuth2Scheme),
+    settings: Settings = Depends(get_settings)
+):
+    response = requests.get(f"{settings.auth_url}/me")
+    if response.status_code == 200:
+        current_user = response.json()
+        return current_user
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Could not validate credentials",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
