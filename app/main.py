@@ -2,10 +2,10 @@ def create_app():
     """Create FastAPI app instance"""
     from fastapi import FastAPI, Depends
     from fastapi.middleware.cors import CORSMiddleware
-    from app.dependencies import oauth2_scheme
+    from app.dependencies import get_current_user
     from app.routers import windbox, wireguard
 
-    app = FastAPI(dependencies=[Depends(oauth2_scheme)])
+    app = FastAPI(dependencies=[Depends(get_current_user)])
 
     # TODO: get allowed origins from settings
     origins = [
