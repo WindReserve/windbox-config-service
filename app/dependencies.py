@@ -83,4 +83,14 @@ def publish_message(
 #     return oauth2_scheme()
 
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl='token')
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl='http://127.0.0.1:8001/user/login')
+
+class OAuth2Scheme(OAuth2PasswordBearer):
+    def __init__(self, tokenUrl: str, settings: Settings = Depends(get_settings), scheme_name: Optional[str] = None, scopes: Optional[Dict[str, str]] = None, description: Optional[str] = None, auto_error: bool = True):
+        tokenUrl = settings.auth_url + "/login"
+        super().__init__(tokenUrl, scheme_name=scheme_name, scopes=scopes, description=description, auto_error=auto_error)
+    
+    async def __call__(self, request: Request) -> Optional[str]:
+        return await super().__call__(request)
+
+
